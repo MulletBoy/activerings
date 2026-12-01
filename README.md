@@ -75,7 +75,9 @@ More may follow.
   cycling, swimming, rowing, yoga, pilates, high-intensity training, dancing),
   or type the name of any other kind.
 - **Today's figures**: distance, active energy, resting energy and total burn,
-  each beside its 7-day average.
+  each beside its 7-day average. Floors climbed and time in daylight join them
+  when your phone sends them (Life Dashboard 1.8.0 and newer with its iPhone
+  app 1.15.0 and newer).
 - **Steps chart**: every day of the last 30 days, or the average a day in each
   week or month back to your first step, with your goal as a line. With it:
   your 7-day average, your run of days on goal, and your best day of the last
@@ -90,7 +92,9 @@ More may follow.
 - [Life Dashboard](https://github.com/owen282000/life-dashboard-ha) 1.4.0 or
   newer with its iOS companion app, which sends Apple Health data to Home
   Assistant. **1.5.0 or newer is recommended:** it keeps your past workouts,
-  so they are there from before you installed ActiveRings. It is the only
+  so they are there from before you installed ActiveRings. **1.8.0 or newer**
+  with the iPhone app 1.15.0 or newer adds floors climbed and time in
+  daylight. It is the only
   supported source so far; others can be added through a small adapter, see
   [Adding a source](#adding-a-source).
 - The stock Home Assistant companion app is not enough: it reports a step
@@ -221,7 +225,7 @@ its name in YAML:
 | Title | `name` | `Activity` | The title at the top of the card |
 | Colour preset | `preset` | `synthwave` | `synthwave`, `theme` (follows your light or dark theme) or `vivid` |
 | A row for each ring | `show_rows` | `true` | A row beside the rings for each ring: share of the goal, the figure and what is left. Off leaves the rings alone |
-| Today's distance and energy | `show_today` | `true` | Today's distance, active energy, resting energy and total burn, each beside its 7-day average |
+| Today's distance, energy, floors and daylight | `show_today` | `true` | Today's distance, active energy, resting energy and total burn, each beside its 7-day average. Floors climbed and time in daylight are added when your phone sends them (Life Dashboard 1.8.0 and newer, iPhone app 1.15.0 and newer) |
 | Steps chart, average, streak and best day | `show_steps` | `true` | The steps chart with your 7-day average, goal streak and best day |
 | Exercise chart | `show_exercise` | `true` | Exercise minutes in each week |
 | Recent workouts | `show_workouts` | `true` | The list of your latest workouts |
@@ -249,6 +253,7 @@ field left empty keeps the preset's colour.
 | `minutes`, `days`, `focus` | The week's three rings and their rows; `focus` also marks the workouts of your focus activity in the list |
 | `steps_end`, `exercise_end`, `energy_end`, `minutes_end`, `days_end`, `focus_end` | The second colour each ring fades to. Give it the same colour as the ring for a ring in one flat colour |
 | `distance`, `resting`, `total` | Today's distance, resting energy and total burn |
+| `floors`, `daylight` | Today's floors climbed and time in daylight |
 | `streak` | The goal streak |
 | `cardio` | Workouts in the list that are not your focus activity |
 | `goal` | The goal line on the charts |
@@ -349,12 +354,14 @@ for each person and point it at one of that person's entities.
 | The card is not in the card picker, or "Custom element doesn't exist" | Reload the page (on the phone app: pull down to refresh, or clear the frontend cache in the app's debugging settings) after installing or updating. |
 | Every ring of today is at zero just after midnight | That is right: the new day starts at zero and fills at the phone's next sync. |
 | The focus activity ring stays empty | Check under **Configure** which activity is chosen, and how your workouts are named (see [Goals and focus activity](#goals-and-focus-activity)). |
+| No floors climbed or time in daylight | They show once your phone sends them: update Life Dashboard to 1.8.0 or newer and its iPhone app to 1.15.0 or newer (Android app 1.36.0 for floors), switch on Flights Climbed and Time in Daylight under What to send in the app, sync, then reload ActiveRings (or restart Home Assistant) so it finds the new sensors. Time in daylight comes from an iPhone with an Apple Watch. |
 | Old workouts are missing | With Life Dashboard 1.5.0 or newer, use "Send history" in its phone app. The card says since when it is counting. |
 
 ## What's new
 
 | Version | In short |
 |---|---|
+| **1.2.0** | Floors climbed and time in daylight join today's figures, each beside its 7-day average, when your phone sends them. Needs Life Dashboard 1.8.0 or newer and its iPhone app 1.15.0 or newer; without them nothing changes. The rings, goals and scores are as they were. |
 | **1.1.0** | Past workouts now come from Life Dashboard itself where it keeps them (Life Dashboard 1.5.0 and newer): after a "Send history" from the phone app, the workouts from before you installed ActiveRings are there too, and a workout deleted or corrected later is followed. ActiveRings' own log stays as the fallback for older Life Dashboard versions. |
 | **1.0.0** | First release: six rings filled against your own goals in two sets (Today and Last 7 days) with an explanation on every ring, a focus activity you choose, today's distance and energy, the steps and exercise charts, a workout log, nine sensors, and the card in three presets. |
 

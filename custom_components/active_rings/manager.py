@@ -42,9 +42,11 @@ from .const import (
     CONF_SOURCE,
     CONF_SOURCE_ENTRY,
     CONF_STEPS_GOAL,
+    DAYLIGHT,
     DOMAIN,
     EXERCISE,
     EXERCISE_WEEK,
+    FLOORS,
     FOCUS_WEEK,
     GOALS,
     HISTORY_DAYS,
@@ -84,7 +86,7 @@ STORAGE_VERSION = 1
 # Statistics are always read in these units, whatever the source keeps them in.
 STATISTIC_UNITS = {"distance": "km", "energy": "kcal", "duration": "min"}
 # Decimals each total is rounded to.
-DIGITS = {STEPS: 0, EXERCISE: 0, ACTIVE_ENERGY: 0, TOTAL_ENERGY: 0}
+DIGITS = {STEPS: 0, EXERCISE: 0, ACTIVE_ENERGY: 0, TOTAL_ENERGY: 0, FLOORS: 0, DAYLIGHT: 0}
 
 
 def storage_key(entry_id: str) -> str:

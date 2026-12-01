@@ -738,3 +738,72 @@ async def test_unload_and_reload(hass: HomeAssistant) -> None:
     assert await hass.config_entries.async_unload(entry.entry_id)
     await hass.async_block_till_done()
     assert hass.states.get("sensor.sample_week_score").state == "unavailable"
+
+
+# Totals only some phones send (Life Dashboard 1.8.0 and newer): their sensors and statistics.
+EXTRA_SENSORS = {
+    "floors_climbed_today": ("9", {"unit_of_measurement": "floors", "date": "2030-03-10"}),
+    # Shown in hours by the person's choice: read in minutes all the same.
+    "time_in_daylight_today": ("1.5", {"unit_of_measurement": "h", "date": "2030-03-10"}),
+}
+EXTRA_DAILY = {
+    "floors_climbed": {1: 14.0, "*": 10.0, 0: 8.0},
+    "time_in_daylight": {"*": 60.0, 0: 80.0},
+}
+
+
+async def test_floors_and_daylight_are_there_only_when_the_source_has_them(
+    hass: HomeAssistant, hass_ws_client
+) -> None:
+    DAILY.update(EXTRA_DAILY)
+    try:
+        entry = await setup_entry(hass, changed=EXTRA_SENSORS)
+        metrics = entry.runtime_data.metrics
+        assert metrics["floors"] == {"value": 9, "average_7d": 11, "average_30d": 10}
+        assert metrics["daylight"] == {"value": 90, "average_7d": 60, "average_30d": 60}
+        # They are figures beside the rings, not rings: the score is what it was.
+        assert metrics["today_score"] == {"value": 78, "rings": 3}
+
+        client = await hass_ws_client(hass)
+        await client.send_json_auto_id(
+            {
+                "type": "active_rings/series",
+                "entity_id": "sensor.sample_today_score",
+                "metric": "floors",
+                "period": "day",
+                "start": (NOW - timedelta(days=5)).isoformat(),
+            }
+        )
+        reply = await client.receive_json()
+        assert [point["value"] for point in reply["result"]["points"]][-3:] == [10, 14, 8]
+
+        # After midnight the sensors still hold yesterday: the statistics speak for today.
+        stale = {
+            key: (state, {**attributes, "date": "2030-03-09"})
+            for key, (state, attributes) in EXTRA_SENSORS.items()
+        }
+        for key, (state, attributes) in stale.items():
+            hass.states.async_set(entity_id(key), state, attributes)
+        await entry.runtime_data.async_refresh()
+        assert entry.runtime_data.metrics["floors"]["value"] == 8
+        assert entry.runtime_data.metrics["daylight"]["value"] == 80
+    finally:
+        for key in EXTRA_DAILY:
+            DAILY.pop(key)
+
+
+async def test_a_source_without_floors_and_daylight_has_neither(hass: HomeAssistant) -> None:
+    entry = await setup_entry(hass)
+    assert "floors" not in entry.runtime_data.metrics
+    assert "daylight" not in entry.runtime_data.metrics
+
+
+async def test_impossible_floors_and_daylight_are_ignored(hass: HomeAssistant) -> None:
+    odd = {
+        "floors_climbed_today": ("-3", {"unit_of_measurement": "floors", "date": "2030-03-10"}),
+        "time_in_daylight_today": ("4000", {"unit_of_measurement": "min", "date": "2030-03-10"}),
+    }
+    entry = await setup_entry(hass, changed=odd)
+    assert "floors" not in entry.runtime_data.metrics
+    assert "daylight" not in entry.runtime_data.metrics
+    assert entry.runtime_data.metrics["steps"]["value"] == 6500

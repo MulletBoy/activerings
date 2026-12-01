@@ -270,7 +270,7 @@
 
   const SCENARIOS = {
     typical: {
-      steps: 6480, exercise: 24, active: 372, total: 1540, distance: 4.9, average: 8940, level: 1, syncedMin: 12,
+      steps: 6480, exercise: 24, active: 372, total: 1540, distance: 4.9, floors: 7, daylight: 48, average: 8940, level: 1, syncedMin: 12,
       workouts: [
         workout(0, 7.2, 28, "walking", WALK), workout(1, 17.1, 42, "running", RUN), workout(2, 18, 45, "strength_training", WEIGHTS),
         workout(4, 6.5, 40, "swimming_pool", SWIM), workout(5, 6.5, 65, "biking", RIDE), ...OLDER,
@@ -278,7 +278,7 @@
       streak: 2, best: 5,
     },
     done: {
-      steps: 12340, exercise: 52, active: 640, total: 2390, distance: 9.6, average: 10420, level: 1.15, syncedMin: 4,
+      steps: 12340, exercise: 52, active: 640, total: 2390, distance: 9.6, floors: 16, daylight: 95, average: 10420, level: 1.15, syncedMin: 4,
       workouts: [
         workout(0, 6, 45, "functional_strength_training", WEIGHTS), workout(1, 17.1, 42, "running", RUN), workout(1, 7.2, 28, "walking", WALK),
         workout(3, 18, 50, "strength_training", WEIGHTS), workout(4, 6.5, 40, "swimming_pool", SWIM), workout(5, 6.5, 65, "biking", RIDE),
@@ -287,7 +287,7 @@
       streak: 6, best: 9,
     },
     rest: {
-      steps: 1820, exercise: 0, active: 96, total: 720, distance: 1.3, average: 6210, level: 0.72, syncedMin: 55,
+      steps: 1820, exercise: 0, active: 96, total: 720, distance: 1.3, floors: 2, daylight: 12, average: 6210, level: 0.72, syncedMin: 55,
       workouts: [workout(5, 9, 110, "hiking", { distance_km: 9.4, active_calories: 640, heart_rate_avg: 118, heart_rate_max: 149, steps: 13900 }), ...OLDER],
       streak: 0, best: 4,
     },
@@ -336,6 +336,9 @@
       total_energy: { value: s.total, average_7d: round(2310 * s.level), average_30d: 2280 },
       distance: { value: s.distance, average_7d: round(6.8 * s.level, 2), average_30d: 6.5 },
       resting_energy: { value: s.total - s.active },
+      // Only some phones count these two: the "fresh" scenario stands for one that does not.
+      ...(s.floors === undefined ? {} : { floors: { value: s.floors, average_7d: round(11 * s.level), average_30d: 10 } }),
+      ...(s.daylight === undefined ? {} : { daylight: { value: s.daylight, average_7d: round(74 * s.level), average_30d: 70 } }),
       exercise_week: fill(weekMinutes, GOALS.week, { days: dayMinutes }),
       active_days_week: fill(countOf(active), GOALS.days, { days: active, threshold: GOALS.exercise }),
       focus_week: fill(countOf(focusDays), GOALS.focus, { activity: focus, days: focusDays, days_known: known }),

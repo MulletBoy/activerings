@@ -38,7 +38,7 @@ import {
   type Workout,
 } from "./types";
 
-export const CARD_VERSION = "1.1.0";
+export const CARD_VERSION = "1.2.0";
 const CARD_TAG = "active-rings-card";
 
 const HOUR = 3_600_000;
@@ -425,6 +425,13 @@ export class ActiveRingsCard extends LitElement {
 
   private _count(value: number | null): string {
     return count(value, this._language);
+  }
+
+  /** Minutes as a tile's figure, the units small like the other tiles: 48 min, 1 h 35 min. */
+  private _minutes(value: number): TemplateResult {
+    const total = Math.round(Math.abs(value));
+    if (total < 60) return html`<b>${total}</b> min`;
+    return html`<b>${Math.floor(total / 60)}</b> h <b>${total % 60}</b> min`;
   }
 
   protected render(): TemplateResult | typeof nothing {
@@ -847,7 +854,13 @@ export class ActiveRingsCard extends LitElement {
     const active = this._metric("active_energy");
     const resting = this._metric("resting_energy");
     const total = this._metric("total_energy");
-    if ([distance, active, resting, total].every((metric) => field(metric) === null)) return nothing;
+    // Only some phones count these two: each is shown when the integration has it.
+    const floors = this._metric("floors");
+    const daylight = this._metric("daylight");
+    const shown = [distance, active, resting, total, floors, daylight].filter(
+      (metric) => field(metric) !== null,
+    ).length;
+    if (!shown) return nothing;
     const miles = this._miles;
     const length = miles ? KM_TO_MI : 1;
     const lengthUnit = miles ? "mi" : "km";
@@ -860,7 +873,7 @@ export class ActiveRingsCard extends LitElement {
     return html`
       <div class="section today">
         <div class="section-head"><span>Today</span></div>
-        <div class="stats">
+        <div class="stats ${shown > 4 ? "more" : ""}">
           ${field(distance) !== null
             ? this._stat(
                 "distance",
@@ -891,6 +904,24 @@ export class ActiveRingsCard extends LitElement {
                 "Total burn",
                 html`<b>${this._count((field(total) as number) * energy)}</b> ${unit}`,
                 usual(total, (value) => `${this._count(value * energy)}`),
+              )
+            : nothing}
+          ${field(floors) !== null
+            ? this._stat(
+                "floors",
+                "Floors climbed",
+                html`<b>${this._count(field(floors) as number)}</b> ${Math.round(field(floors) as number) === 1
+                    ? "floor"
+                    : "floors"}`,
+                usual(floors, (value) => `${this._count(value)}`),
+              )
+            : nothing}
+          ${field(daylight) !== null
+            ? this._stat(
+                "daylight",
+                "Time in daylight",
+                this._minutes(field(daylight) as number),
+                usual(daylight, (value) => formatDuration(value)),
               )
             : nothing}
         </div>

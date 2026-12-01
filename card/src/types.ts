@@ -31,6 +31,8 @@ export const COLOR_KEYS = [
   "distance",
   "resting",
   "total",
+  "floors",
+  "daylight",
   "streak",
   // Workout list: everything that is not the focus activity (that has its ring's colour)
   "cardio",

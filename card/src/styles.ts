@@ -22,6 +22,8 @@ export const styles = css`
     --_distance: var(--ar-distance, var(--active-rings-distance-color, #0ea5e9));
     --_resting: var(--ar-resting, var(--active-rings-resting-color, #8b5cf6));
     --_total: var(--ar-total, var(--active-rings-total-color, #ec4899));
+    --_floors: var(--ar-floors, var(--active-rings-floors-color, #84cc16));
+    --_daylight: var(--ar-daylight, var(--active-rings-daylight-color, #eab308));
     --_streak: var(--ar-streak, var(--active-rings-streak-color, #f59e0b));
     --_focus: var(--ar-focus, var(--active-rings-focus-color, #22c55e));
     --_cardio: var(--ar-cardio, var(--active-rings-cardio-color, #0ea5e9));
@@ -477,6 +479,12 @@ export const styles = css`
   .k-total {
     --k: var(--_total);
   }
+  .k-floors {
+    --k: var(--_floors);
+  }
+  .k-daylight {
+    --k: var(--_daylight);
+  }
   .k-streak {
     --k: var(--_streak);
   }
@@ -892,6 +900,10 @@ export const styles = css`
     }
     .section.today .stats {
       grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    /* Five or six figures: two rows of three rather than four and a leftover. */
+    .section.today .stats.more {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
 

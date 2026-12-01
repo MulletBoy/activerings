@@ -26,6 +26,10 @@ DISTANCE = "distance"
 ACTIVE_ENERGY = "active_energy"
 TOTAL_ENERGY = "total_energy"
 EXERCISE = "exercise"
+# ...two more totals a source may have (Life Dashboard 1.8.0 and newer, when the
+# phone sends them): floors climbed, and minutes spent in daylight...
+FLOORS = "floors"
+DAYLIGHT = "daylight"
 # ...and the entities that carry workouts and the time of the last sync.
 WORKOUTS_TODAY = "workouts_today"
 WORKOUTS_YESTERDAY = "workouts_yesterday"
@@ -45,7 +49,15 @@ TODAY_SCORE = "today_score"
 WEEK_SCORE = "week_score"
 
 # Metrics with a daily total in the statistics, which the card may chart.
-SERIES_METRICS = (STEPS, DISTANCE, ACTIVE_ENERGY, TOTAL_ENERGY, EXERCISE)
+SERIES_METRICS = (
+    STEPS,
+    DISTANCE,
+    ACTIVE_ENERGY,
+    TOTAL_ENERGY,
+    EXERCISE,
+    FLOORS,
+    DAYLIGHT,
+)
 
 # Goals: the default, and the smallest and largest value that can be set.
 # 150 minutes a week of moderate activity and muscle strengthening on two days
@@ -81,6 +93,8 @@ LIMITS: dict[str, tuple[float, float]] = {
     ACTIVE_ENERGY: (0, 20_000),  # kilocalories
     TOTAL_ENERGY: (0, 30_000),
     EXERCISE: (0, 24 * 60),  # minutes
+    FLOORS: (0, 5_000),
+    DAYLIGHT: (0, 24 * 60),  # minutes
 }
 
 # The week is the last seven days, today included.

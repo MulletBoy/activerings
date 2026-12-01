@@ -1,38 +1,38 @@
-var L = globalThis, J = L.ShadowRoot && (L.ShadyCSS === void 0 || L.ShadyCSS.nativeShadow) && "adoptedStyleSheets" in Document.prototype && "replace" in CSSStyleSheet.prototype, Q = /* @__PURE__ */ Symbol(), ae = /* @__PURE__ */ new WeakMap(), Ne = class {
+var L = globalThis, Q = L.ShadowRoot && (L.ShadyCSS === void 0 || L.ShadyCSS.nativeShadow) && "adoptedStyleSheets" in Document.prototype && "replace" in CSSStyleSheet.prototype, ee = /* @__PURE__ */ Symbol(), oe = /* @__PURE__ */ new WeakMap(), Ne = class {
   constructor(e, t, s) {
-    if (this._$cssResult$ = !0, s !== Q) throw Error("CSSResult is not constructable. Use `unsafeCSS` or `css` instead.");
+    if (this._$cssResult$ = !0, s !== ee) throw Error("CSSResult is not constructable. Use `unsafeCSS` or `css` instead.");
     this.cssText = e, this.t = t;
   }
   get styleSheet() {
     let e = this.o;
     const t = this.t;
-    if (J && e === void 0) {
+    if (Q && e === void 0) {
       const s = t !== void 0 && t.length === 1;
-      s && (e = ae.get(t)), e === void 0 && ((this.o = e = new CSSStyleSheet()).replaceSync(this.cssText), s && ae.set(t, e));
+      s && (e = oe.get(t)), e === void 0 && ((this.o = e = new CSSStyleSheet()).replaceSync(this.cssText), s && oe.set(t, e));
     }
     return e;
   }
   toString() {
     return this.cssText;
   }
-}, qe = (e) => new Ne(typeof e == "string" ? e : e + "", void 0, Q), Xe = (e, ...t) => {
+}, qe = (e) => new Ne(typeof e == "string" ? e : e + "", void 0, ee), Xe = (e, ...t) => {
   const s = e.length === 1 ? e[0] : t.reduce((r, i, n) => r + ((o) => {
     if (o._$cssResult$ === !0) return o.cssText;
     if (typeof o == "number") return o;
     throw Error("Value passed to 'css' function must be a 'css' function result: " + o + ". Use 'unsafeCSS' to pass non-literal values, but take care to ensure page security.");
   })(i) + e[n + 1], e[0]);
-  return new Ne(s, e, Q);
+  return new Ne(s, e, ee);
 }, Je = (e, t) => {
-  if (J) e.adoptedStyleSheets = t.map((s) => s instanceof CSSStyleSheet ? s : s.styleSheet);
+  if (Q) e.adoptedStyleSheets = t.map((s) => s instanceof CSSStyleSheet ? s : s.styleSheet);
   else for (const s of t) {
     const r = document.createElement("style"), i = L.litNonce;
     i !== void 0 && r.setAttribute("nonce", i), r.textContent = s.cssText, e.appendChild(r);
   }
-}, oe = J ? (e) => e : (e) => e instanceof CSSStyleSheet ? ((t) => {
+}, le = Q ? (e) => e : (e) => e instanceof CSSStyleSheet ? ((t) => {
   let s = "";
   for (const r of t.cssRules) s += r.cssText;
   return qe(s);
-})(e) : e, { is: Qe, defineProperty: et, getOwnPropertyDescriptor: tt, getOwnPropertyNames: st, getOwnPropertySymbols: rt, getPrototypeOf: it } = Object, j = globalThis, le = j.trustedTypes, nt = le ? le.emptyScript : "", at = j.reactiveElementPolyfillSupport, P = (e, t) => e, K = {
+})(e) : e, { is: Qe, defineProperty: et, getOwnPropertyDescriptor: tt, getOwnPropertyNames: st, getOwnPropertySymbols: rt, getPrototypeOf: it } = Object, j = globalThis, ce = j.trustedTypes, nt = ce ? ce.emptyScript : "", at = j.reactiveElementPolyfillSupport, P = (e, t) => e, q = {
   toAttribute(e, t) {
     switch (t) {
       case Boolean:
@@ -63,23 +63,23 @@ var L = globalThis, J = L.ShadowRoot && (L.ShadyCSS === void 0 || L.ShadyCSS.nat
     }
     return s;
   }
-}, De = (e, t) => !Qe(e, t), ce = {
+}, De = (e, t) => !Qe(e, t), de = {
   attribute: !0,
   type: String,
-  converter: K,
+  converter: q,
   reflect: !1,
   useDefault: !1,
   hasChanged: De
 };
 Symbol.metadata ??= /* @__PURE__ */ Symbol("metadata"), j.litPropertyMetadata ??= /* @__PURE__ */ new WeakMap();
-var T = class extends HTMLElement {
+var R = class extends HTMLElement {
   static addInitializer(e) {
     this._$Ei(), (this.l ??= []).push(e);
   }
   static get observedAttributes() {
     return this.finalize(), this._$Eh && [...this._$Eh.keys()];
   }
-  static createProperty(e, t = ce) {
+  static createProperty(e, t = de) {
     if (t.state && (t.attribute = !1), this._$Ei(), this.prototype.hasOwnProperty(e) && ((t = Object.create(t)).wrapped = !0), this.elementProperties.set(e, t), !t.noAccessor) {
       const s = /* @__PURE__ */ Symbol(), r = this.getPropertyDescriptor(e, s, t);
       r !== void 0 && et(this.prototype, e, r);
@@ -105,7 +105,7 @@ var T = class extends HTMLElement {
     };
   }
   static getPropertyOptions(e) {
-    return this.elementProperties.get(e) ?? ce;
+    return this.elementProperties.get(e) ?? de;
   }
   static _$Ei() {
     if (this.hasOwnProperty(P("elementProperties"))) return;
@@ -134,8 +134,8 @@ var T = class extends HTMLElement {
     const t = [];
     if (Array.isArray(e)) {
       const s = new Set(e.flat(1 / 0).reverse());
-      for (const r of s) t.unshift(oe(r));
-    } else e !== void 0 && t.push(oe(e));
+      for (const r of s) t.unshift(le(r));
+    } else e !== void 0 && t.push(le(e));
     return t;
   }
   static _$Eu(e, t) {
@@ -177,14 +177,14 @@ var T = class extends HTMLElement {
   _$ET(e, t) {
     const s = this.constructor.elementProperties.get(e), r = this.constructor._$Eu(e, s);
     if (r !== void 0 && s.reflect === !0) {
-      const i = (s.converter?.toAttribute !== void 0 ? s.converter : K).toAttribute(t, s.type);
+      const i = (s.converter?.toAttribute !== void 0 ? s.converter : q).toAttribute(t, s.type);
       this._$Em = e, i == null ? this.removeAttribute(r) : this.setAttribute(r, i), this._$Em = null;
     }
   }
   _$AK(e, t) {
     const s = this.constructor, r = s._$Eh.get(e);
     if (r !== void 0 && this._$Em !== r) {
-      const i = s.getPropertyOptions(r), n = typeof i.converter == "function" ? { fromAttribute: i.converter } : i.converter?.fromAttribute !== void 0 ? i.converter : K;
+      const i = s.getPropertyOptions(r), n = typeof i.converter == "function" ? { fromAttribute: i.converter } : i.converter?.fromAttribute !== void 0 ? i.converter : q;
       this._$Em = r;
       const o = n.fromAttribute(t, i.type);
       this[r] = o ?? this._$Ej?.get(r) ?? o, this._$Em = null;
@@ -261,89 +261,89 @@ var T = class extends HTMLElement {
   firstUpdated(e) {
   }
 };
-T.elementStyles = [], T.shadowRootOptions = { mode: "open" }, T[P("elementProperties")] = /* @__PURE__ */ new Map(), T[P("finalized")] = /* @__PURE__ */ new Map(), at?.({ ReactiveElement: T }), (j.reactiveElementVersions ??= []).push("2.1.2");
-var ee = globalThis, de = (e) => e, F = ee.trustedTypes, he = F ? F.createPolicy("lit-html", { createHTML: (e) => e }) : void 0, Pe = "$lit$", y = `lit$${Math.random().toFixed(9).slice(2)}$`, Ue = "?" + y, ot = `<${Ue}>`, k = document, U = () => k.createComment(""), z = (e) => e === null || typeof e != "object" && typeof e != "function", te = Array.isArray, lt = (e) => te(e) || typeof e?.[Symbol.iterator] == "function", G = `[ 	
-\f\r]`, N = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, ue = /-->/g, pe = />/g, x = RegExp(`>|${G}(?:([^\\s"'>=/]+)(${G}*=${G}*(?:[^ 	
-\f\r"'\`<>=]|("|')|))|$)`, "g"), ge = /'/g, fe = /"/g, ze = /^(?:script|style|textarea|title)$/i, se = (e) => (t, ...s) => ({
+R.elementStyles = [], R.shadowRootOptions = { mode: "open" }, R[P("elementProperties")] = /* @__PURE__ */ new Map(), R[P("finalized")] = /* @__PURE__ */ new Map(), at?.({ ReactiveElement: R }), (j.reactiveElementVersions ??= []).push("2.1.2");
+var te = globalThis, he = (e) => e, F = te.trustedTypes, ue = F ? F.createPolicy("lit-html", { createHTML: (e) => e }) : void 0, Pe = "$lit$", x = `lit$${Math.random().toFixed(9).slice(2)}$`, Ue = "?" + x, ot = `<${Ue}>`, A = document, U = () => A.createComment(""), z = (e) => e === null || typeof e != "object" && typeof e != "function", se = Array.isArray, lt = (e) => se(e) || typeof e?.[Symbol.iterator] == "function", G = `[ 	
+\f\r]`, N = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, pe = /-->/g, ge = />/g, b = RegExp(`>|${G}(?:([^\\s"'>=/]+)(${G}*=${G}*(?:[^ 	
+\f\r"'\`<>=]|("|')|))|$)`, "g"), fe = /'/g, _e = /"/g, ze = /^(?:script|style|textarea|title)$/i, re = (e) => (t, ...s) => ({
   _$litType$: e,
   strings: t,
   values: s
-}), u = se(1), _e = se(2), Gt = se(3), A = /* @__PURE__ */ Symbol.for("lit-noChange"), h = /* @__PURE__ */ Symbol.for("lit-nothing"), ve = /* @__PURE__ */ new WeakMap(), $ = k.createTreeWalker(k, 129);
+}), u = re(1), ve = re(2), Gt = re(3), S = /* @__PURE__ */ Symbol.for("lit-noChange"), h = /* @__PURE__ */ Symbol.for("lit-nothing"), me = /* @__PURE__ */ new WeakMap(), k = A.createTreeWalker(A, 129);
 function He(e, t) {
-  if (!te(e) || !e.hasOwnProperty("raw")) throw Error("invalid template strings array");
-  return he !== void 0 ? he.createHTML(t) : t;
+  if (!se(e) || !e.hasOwnProperty("raw")) throw Error("invalid template strings array");
+  return ue !== void 0 ? ue.createHTML(t) : t;
 }
 var ct = (e, t) => {
   const s = e.length - 1, r = [];
   let i, n = t === 2 ? "<svg>" : t === 3 ? "<math>" : "", o = N;
   for (let a = 0; a < s; a++) {
-    const c = e[a];
-    let g, l, d = -1, f = 0;
-    for (; f < c.length && (o.lastIndex = f, l = o.exec(c), l !== null); ) f = o.lastIndex, o === N ? l[1] === "!--" ? o = ue : l[1] !== void 0 ? o = pe : l[2] !== void 0 ? (ze.test(l[2]) && (i = RegExp("</" + l[2], "g")), o = x) : l[3] !== void 0 && (o = x) : o === x ? l[0] === ">" ? (o = i ?? N, d = -1) : l[1] === void 0 ? d = -2 : (d = o.lastIndex - l[2].length, g = l[1], o = l[3] === void 0 ? x : l[3] === '"' ? fe : ge) : o === fe || o === ge ? o = x : o === ue || o === pe ? o = N : (o = x, i = void 0);
-    const _ = o === x && e[a + 1].startsWith("/>") ? " " : "";
-    n += o === N ? c + ot : d >= 0 ? (r.push(g), c.slice(0, d) + Pe + c.slice(d) + y + _) : c + y + (d === -2 ? a : _);
+    const d = e[a];
+    let g, l, c = -1, f = 0;
+    for (; f < d.length && (o.lastIndex = f, l = o.exec(d), l !== null); ) f = o.lastIndex, o === N ? l[1] === "!--" ? o = pe : l[1] !== void 0 ? o = ge : l[2] !== void 0 ? (ze.test(l[2]) && (i = RegExp("</" + l[2], "g")), o = b) : l[3] !== void 0 && (o = b) : o === b ? l[0] === ">" ? (o = i ?? N, c = -1) : l[1] === void 0 ? c = -2 : (c = o.lastIndex - l[2].length, g = l[1], o = l[3] === void 0 ? b : l[3] === '"' ? _e : fe) : o === _e || o === fe ? o = b : o === pe || o === ge ? o = N : (o = b, i = void 0);
+    const _ = o === b && e[a + 1].startsWith("/>") ? " " : "";
+    n += o === N ? d + ot : c >= 0 ? (r.push(g), d.slice(0, c) + Pe + d.slice(c) + x + _) : d + x + (c === -2 ? a : _);
   }
   return [He(e, n + (e[s] || "<?>") + (t === 2 ? "</svg>" : t === 3 ? "</math>" : "")), r];
-}, q = class Le {
+}, X = class Le {
   constructor({ strings: t, _$litType$: s }, r) {
     let i;
     this.parts = [];
     let n = 0, o = 0;
-    const a = t.length - 1, c = this.parts, [g, l] = ct(t, s);
-    if (this.el = Le.createElement(g, r), $.currentNode = this.el.content, s === 2 || s === 3) {
-      const d = this.el.content.firstChild;
-      d.replaceWith(...d.childNodes);
+    const a = t.length - 1, d = this.parts, [g, l] = ct(t, s);
+    if (this.el = Le.createElement(g, r), k.currentNode = this.el.content, s === 2 || s === 3) {
+      const c = this.el.content.firstChild;
+      c.replaceWith(...c.childNodes);
     }
-    for (; (i = $.nextNode()) !== null && c.length < a; ) {
+    for (; (i = k.nextNode()) !== null && d.length < a; ) {
       if (i.nodeType === 1) {
-        if (i.hasAttributes()) for (const d of i.getAttributeNames()) if (d.endsWith(Pe)) {
-          const f = l[o++], _ = i.getAttribute(d).split(y), v = /([.?@])?(.*)/.exec(f);
-          c.push({
+        if (i.hasAttributes()) for (const c of i.getAttributeNames()) if (c.endsWith(Pe)) {
+          const f = l[o++], _ = i.getAttribute(c).split(x), v = /([.?@])?(.*)/.exec(f);
+          d.push({
             type: 1,
             index: n,
             name: v[2],
             strings: _,
             ctor: v[1] === "." ? ht : v[1] === "?" ? ut : v[1] === "@" ? pt : W
-          }), i.removeAttribute(d);
-        } else d.startsWith(y) && (c.push({
+          }), i.removeAttribute(c);
+        } else c.startsWith(x) && (d.push({
           type: 6,
           index: n
-        }), i.removeAttribute(d));
+        }), i.removeAttribute(c));
         if (ze.test(i.tagName)) {
-          const d = i.textContent.split(y), f = d.length - 1;
+          const c = i.textContent.split(x), f = c.length - 1;
           if (f > 0) {
             i.textContent = F ? F.emptyScript : "";
-            for (let _ = 0; _ < f; _++) i.append(d[_], U()), $.nextNode(), c.push({
+            for (let _ = 0; _ < f; _++) i.append(c[_], U()), k.nextNode(), d.push({
               type: 2,
               index: ++n
             });
-            i.append(d[f], U());
+            i.append(c[f], U());
           }
         }
-      } else if (i.nodeType === 8) if (i.data === Ue) c.push({
+      } else if (i.nodeType === 8) if (i.data === Ue) d.push({
         type: 2,
         index: n
       });
       else {
-        let d = -1;
-        for (; (d = i.data.indexOf(y, d + 1)) !== -1; ) c.push({
+        let c = -1;
+        for (; (c = i.data.indexOf(x, c + 1)) !== -1; ) d.push({
           type: 7,
           index: n
-        }), d += y.length - 1;
+        }), c += x.length - 1;
       }
       n++;
     }
   }
   static createElement(t, s) {
-    const r = k.createElement("template");
+    const r = A.createElement("template");
     return r.innerHTML = t, r;
   }
 };
-function M(e, t, s = e, r) {
-  if (t === A) return t;
+function O(e, t, s = e, r) {
+  if (t === S) return t;
   let i = r !== void 0 ? s._$Co?.[r] : s._$Cl;
   const n = z(t) ? void 0 : t._$litDirective$;
-  return i?.constructor !== n && (i?._$AO?.(!1), n === void 0 ? i = void 0 : (i = new n(e), i._$AT(e, s, r)), r !== void 0 ? (s._$Co ??= [])[r] = i : s._$Cl = i), i !== void 0 && (t = M(e, i._$AS(e, t.values), i, r)), t;
+  return i?.constructor !== n && (i?._$AO?.(!1), n === void 0 ? i = void 0 : (i = new n(e), i._$AT(e, s, r)), r !== void 0 ? (s._$Co ??= [])[r] = i : s._$Cl = i), i !== void 0 && (t = O(e, i._$AS(e, t.values), i, r)), t;
 }
 var dt = class {
   constructor(e, t) {
@@ -356,23 +356,23 @@ var dt = class {
     return this._$AM._$AU;
   }
   u(e) {
-    const { el: { content: t }, parts: s } = this._$AD, r = (e?.creationScope ?? k).importNode(t, !0);
-    $.currentNode = r;
-    let i = $.nextNode(), n = 0, o = 0, a = s[0];
+    const { el: { content: t }, parts: s } = this._$AD, r = (e?.creationScope ?? A).importNode(t, !0);
+    k.currentNode = r;
+    let i = k.nextNode(), n = 0, o = 0, a = s[0];
     for (; a !== void 0; ) {
       if (n === a.index) {
-        let c;
-        a.type === 2 ? c = new re(i, i.nextSibling, this, e) : a.type === 1 ? c = new a.ctor(i, a.name, a.strings, this, e) : a.type === 6 && (c = new gt(i, this, e)), this._$AV.push(c), a = s[++o];
+        let d;
+        a.type === 2 ? d = new ie(i, i.nextSibling, this, e) : a.type === 1 ? d = new a.ctor(i, a.name, a.strings, this, e) : a.type === 6 && (d = new gt(i, this, e)), this._$AV.push(d), a = s[++o];
       }
-      n !== a?.index && (i = $.nextNode(), n++);
+      n !== a?.index && (i = k.nextNode(), n++);
     }
-    return $.currentNode = k, r;
+    return k.currentNode = A, r;
   }
   p(e) {
     let t = 0;
     for (const s of this._$AV) s !== void 0 && (s.strings !== void 0 ? (s._$AI(e, s, t), t += s.strings.length - 2) : s._$AI(e[t])), t++;
   }
-}, re = class Fe {
+}, ie = class Fe {
   get _$AU() {
     return this._$AM?._$AU ?? this._$Cv;
   }
@@ -391,7 +391,7 @@ var dt = class {
     return this._$AB;
   }
   _$AI(t, s = this) {
-    t = M(this, t, s), z(t) ? t === h || t == null || t === "" ? (this._$AH !== h && this._$AR(), this._$AH = h) : t !== this._$AH && t !== A && this._(t) : t._$litType$ !== void 0 ? this.$(t) : t.nodeType !== void 0 ? this.T(t) : lt(t) ? this.k(t) : this._(t);
+    t = O(this, t, s), z(t) ? t === h || t == null || t === "" ? (this._$AH !== h && this._$AR(), this._$AH = h) : t !== this._$AH && t !== S && this._(t) : t._$litType$ !== void 0 ? this.$(t) : t.nodeType !== void 0 ? this.T(t) : lt(t) ? this.k(t) : this._(t);
   }
   O(t) {
     return this._$AA.parentNode.insertBefore(t, this._$AB);
@@ -400,10 +400,10 @@ var dt = class {
     this._$AH !== t && (this._$AR(), this._$AH = this.O(t));
   }
   _(t) {
-    this._$AH !== h && z(this._$AH) ? this._$AA.nextSibling.data = t : this.T(k.createTextNode(t)), this._$AH = t;
+    this._$AH !== h && z(this._$AH) ? this._$AA.nextSibling.data = t : this.T(A.createTextNode(t)), this._$AH = t;
   }
   $(t) {
-    const { values: s, _$litType$: r } = t, i = typeof r == "number" ? this._$AC(t) : (r.el === void 0 && (r.el = q.createElement(He(r.h, r.h[0]), this.options)), r);
+    const { values: s, _$litType$: r } = t, i = typeof r == "number" ? this._$AC(t) : (r.el === void 0 && (r.el = X.createElement(He(r.h, r.h[0]), this.options)), r);
     if (this._$AH?._$AD === i) this._$AH.p(s);
     else {
       const n = new dt(i, this), o = n.u(this.options);
@@ -411,11 +411,11 @@ var dt = class {
     }
   }
   _$AC(t) {
-    let s = ve.get(t.strings);
-    return s === void 0 && ve.set(t.strings, s = new q(t)), s;
+    let s = me.get(t.strings);
+    return s === void 0 && me.set(t.strings, s = new X(t)), s;
   }
   k(t) {
-    te(this._$AH) || (this._$AH = [], this._$AR());
+    se(this._$AH) || (this._$AH = [], this._$AR());
     const s = this._$AH;
     let r, i = 0;
     for (const n of t) i === s.length ? s.push(r = new Fe(this.O(U()), this.O(U()), this, this.options)) : r = s[i], r._$AI(n), i++;
@@ -423,8 +423,8 @@ var dt = class {
   }
   _$AR(t = this._$AA.nextSibling, s) {
     for (this._$AP?.(!1, !0, s); t !== this._$AB; ) {
-      const r = de(t).nextSibling;
-      de(t).remove(), t = r;
+      const r = he(t).nextSibling;
+      he(t).remove(), t = r;
     }
   }
   setConnected(t) {
@@ -443,11 +443,11 @@ var dt = class {
   _$AI(e, t = this, s, r) {
     const i = this.strings;
     let n = !1;
-    if (i === void 0) e = M(this, e, t, 0), n = !z(e) || e !== this._$AH && e !== A, n && (this._$AH = e);
+    if (i === void 0) e = O(this, e, t, 0), n = !z(e) || e !== this._$AH && e !== S, n && (this._$AH = e);
     else {
       const o = e;
-      let a, c;
-      for (e = i[0], a = 0; a < i.length - 1; a++) c = M(this, o[s + a], t, a), c === A && (c = this._$AH[a]), n ||= !z(c) || c !== this._$AH[a], c === h ? e = h : e !== h && (e += (c ?? "") + i[a + 1]), this._$AH[a] = c;
+      let a, d;
+      for (e = i[0], a = 0; a < i.length - 1; a++) d = O(this, o[s + a], t, a), d === S && (d = this._$AH[a]), n ||= !z(d) || d !== this._$AH[a], d === h ? e = h : e !== h && (e += (d ?? "") + i[a + 1]), this._$AH[a] = d;
     }
     n && !r && this.j(e);
   }
@@ -473,7 +473,7 @@ var dt = class {
     super(e, t, s, r, i), this.type = 5;
   }
   _$AI(e, t = this) {
-    if ((e = M(this, e, t, 0) ?? h) === A) return;
+    if ((e = O(this, e, t, 0) ?? h) === S) return;
     const s = this._$AH, r = e === h && s !== h || e.capture !== s.capture || e.once !== s.once || e.passive !== s.passive, i = e !== h && (s === h || r);
     r && this.element.removeEventListener(this.name, this, s), i && this.element.addEventListener(this.name, this, e), this._$AH = e;
   }
@@ -488,19 +488,19 @@ var dt = class {
     return this._$AM._$AU;
   }
   _$AI(e) {
-    M(this, e);
+    O(this, e);
   }
-}, ft = ee.litHtmlPolyfillSupport;
-ft?.(q, re), (ee.litHtmlVersions ??= []).push("3.3.3");
+}, ft = te.litHtmlPolyfillSupport;
+ft?.(X, ie), (te.litHtmlVersions ??= []).push("3.3.3");
 var _t = (e, t, s) => {
   const r = s?.renderBefore ?? t;
   let i = r._$litPart$;
   if (i === void 0) {
     const n = s?.renderBefore ?? null;
-    r._$litPart$ = i = new re(t.insertBefore(U(), n), n, void 0, s ?? {});
+    r._$litPart$ = i = new ie(t.insertBefore(U(), n), n, void 0, s ?? {});
   }
   return i._$AI(e), i;
-}, ie = globalThis, R = class extends T {
+}, ne = globalThis, M = class extends R {
   constructor() {
     super(...arguments), this.renderOptions = { host: this }, this._$Do = void 0;
   }
@@ -519,13 +519,13 @@ var _t = (e, t, s) => {
     super.disconnectedCallback(), this._$Do?.setConnected(!1);
   }
   render() {
-    return A;
+    return S;
   }
 };
-R._$litElement$ = !0, R.finalized = !0, ie.litElementHydrateSupport?.({ LitElement: R });
-var vt = ie.litElementPolyfillSupport;
-vt?.({ LitElement: R });
-(ie.litElementVersions ??= []).push("4.2.2");
+M._$litElement$ = !0, M.finalized = !0, ne.litElementHydrateSupport?.({ LitElement: M });
+var vt = ne.litElementPolyfillSupport;
+vt?.({ LitElement: M });
+(ne.litElementVersions ??= []).push("4.2.2");
 var mt = {
   ATTRIBUTE: 1,
   CHILD: 2,
@@ -551,7 +551,7 @@ var mt = {
   update(e, t) {
     return this.render(...t);
   }
-}, Ie = "important", bt = " !" + Ie, wt = yt(class extends xt {
+}, Ie = "important", bt = " !" + Ie, $t = yt(class extends xt {
   constructor(e) {
     if (super(e), e.type !== mt.ATTRIBUTE || e.name !== "style" || e.strings?.length > 2) throw Error("The `styleMap` directive must be used in the `style` attribute and must be the only part in the attribute.");
   }
@@ -573,9 +573,9 @@ var mt = {
         r.includes("-") || n ? s.setProperty(r, n ? i.slice(0, -11) : i, n ? Ie : "") : s[r] = i;
       }
     }
-    return A;
+    return S;
   }
-}), Z = 0.6213711922, $t = 4.184;
+}), Z = 0.6213711922, wt = 4.184;
 function kt(e, t) {
   if (e === null) return "--";
   try {
@@ -596,7 +596,7 @@ function m(e) {
 function p(e, t = "value") {
   return e ? m(e[t]) : null;
 }
-function b(e, t = 0) {
+function $(e, t = 0) {
   return e === null ? "--" : e.toFixed(t);
 }
 function St(e, t) {
@@ -619,7 +619,7 @@ function B(e, t, s, r) {
     return e.toLocaleString(t, s);
   }
 }
-function me(e, t, s) {
+function ye(e, t, s) {
   return B(new Date(e), t, {
     hour: "numeric",
     minute: "2-digit"
@@ -632,14 +632,14 @@ function H(e, t, s) {
     month: "short"
   }, s);
 }
-function ye(e, t, s) {
+function xe(e, t, s) {
   return B(new Date(e), t, {
     day: "numeric",
     month: "short",
     year: "numeric"
   }, s);
 }
-function xe(e, t, s) {
+function be(e, t, s) {
   return B(new Date(e), t, {
     weekday: "short",
     day: "numeric",
@@ -648,7 +648,7 @@ function xe(e, t, s) {
     minute: "2-digit"
   }, s);
 }
-function E(e, t) {
+function C(e, t) {
   try {
     return new Intl.DateTimeFormat("en-CA", {
       timeZone: t,
@@ -661,7 +661,7 @@ function E(e, t) {
     return `${s.getFullYear()}-${r}-${String(s.getDate()).padStart(2, "0")}`;
   }
 }
-var be = {
+var $e = {
   biking: "Cycling",
   biking_stationary: "Indoor cycling",
   running_treadmill: "Treadmill run",
@@ -671,11 +671,11 @@ var be = {
   high_intensity_interval_training: "HIIT"
 };
 function we(e) {
-  if (typeof e == "string" && Object.prototype.hasOwnProperty.call(be, e)) return be[e];
+  if (typeof e == "string" && Object.prototype.hasOwnProperty.call($e, e)) return $e[e];
   const t = (typeof e == "string" ? e : "").replace(/[_-]+/g, " ").trim().slice(0, 40);
   return t ? t.charAt(0).toUpperCase() + t.slice(1) : "Workout";
 }
-function $e(e) {
+function V(e) {
   const t = Math.round(Math.abs(e));
   return t < 60 ? `${t} min` : `${Math.floor(t / 60)}h ${String(t % 60).padStart(2, "0")}m`;
 }
@@ -696,11 +696,11 @@ function Tt(e, t, s = 1) {
   }
   const r = t - e, i = 10 ** Math.floor(Math.log10(r / 8));
   for (const n of [i, i * 10]) for (const o of Ct) {
-    const a = o * n, c = Math.floor(e / a + 1e-9) * a;
-    let g = Math.ceil((t - c) / a - 1e-9);
+    const a = o * n, d = Math.floor(e / a + 1e-9) * a;
+    let g = Math.ceil((t - d) / a - 1e-9);
     if (g % 2 && (g += 1), g <= 8) return {
-      bottom: c,
-      top: c + g * a
+      bottom: d,
+      top: d + g * a
     };
   }
   return {
@@ -718,7 +718,7 @@ function Mt(e, t) {
 function Ae(e) {
   const t = e.bars.filter((l) => Number.isFinite(l.value) && l.value >= 0).slice(-160);
   if (!t.length) return u`<div class="chart-empty">Nothing recorded in this period yet.</div>`;
-  const s = typeof e.goal == "number" && e.goal > 0 ? e.goal : null, r = Math.max(...t.map((l) => l.value), s ?? 0, 1), { top: i } = Tt(0, r, 1), n = (l) => Rt(l / i * 100), o = 100 / t.length, a = e.hover !== null ? t[e.hover] : void 0, c = a && e.hover !== null ? (e.hover + 0.5) * o : 0, g = [
+  const s = typeof e.goal == "number" && e.goal > 0 ? e.goal : null, r = Math.max(...t.map((l) => l.value), s ?? 0, 1), { top: i } = Tt(0, r, 1), n = (l) => Rt(l / i * 100), o = 100 / t.length, a = e.hover !== null ? t[e.hover] : void 0, d = a && e.hover !== null ? (e.hover + 0.5) * o : 0, g = [
     i,
     i / 2,
     0
@@ -727,29 +727,29 @@ function Ae(e) {
     <div class="chart ${e.kind}">
       <div class="yaxis">${g.map((l) => u`<span>${Mt(l, i)}</span>`)}</div>
       <div class="plot" role="img" aria-label=${e.description} @pointerleave=${() => e.onHover(null)}>
-        ${g.map((l, d) => u`<div class="grid" style="top:${d * 50}%"></div>`)}
+        ${g.map((l, c) => u`<div class="grid" style="top:${c * 50}%"></div>`)}
         ${s !== null ? u`<div class="goal" style="bottom:${n(s)}%"><span>Goal</span></div>` : h}
-        ${t.map((l, d) => u`<button
-            class="col ${s !== null && l.value >= s ? "met" : ""} ${l.running ? "running" : ""} ${e.hover === d ? "picked" : ""}"
-            style="left:${d * o}%;width:${o}%"
+        ${t.map((l, c) => u`<button
+            class="col ${s !== null && l.value >= s ? "met" : ""} ${l.running ? "running" : ""} ${e.hover === c ? "picked" : ""}"
+            style="left:${c * o}%;width:${o}%"
             aria-label="${l.title}: ${e.label} ${e.format(l.value)}"
-            @pointerenter=${() => e.onHover(d)}
-            @focus=${() => e.onHover(d)}
+            @pointerenter=${() => e.onHover(c)}
+            @focus=${() => e.onHover(c)}
             @blur=${() => e.onHover(null)}
-            @click=${() => e.onHover(d)}
+            @click=${() => e.onHover(c)}
           >
             <i style="height:${n(l.value)}%"></i>
           </button>`)}
-        ${a ? u`<div class="tip ${c > 55 ? "left" : ""}" style="left:${c}%">
+        ${a ? u`<div class="tip ${d > 55 ? "left" : ""}" style="left:${d}%">
               <b>${a.title}</b>
               <span class="avg"><i></i>${e.label}<u>${e.format(a.value)}</u></span>
               ${s !== null ? u`<span class="goal-row"><i></i>Goal<u>${e.format(s)}</u></span>` : h}
             </div>` : h}
       </div>
       <div class="xaxis">
-        ${t.map((l, d) => {
+        ${t.map((l, c) => {
     if (!l.tick) return h;
-    const f = (d + 0.5) * o;
+    const f = (c + 0.5) * o;
     return u`<span class=${f < 6 ? "" : f > 94 ? "end" : "centered"} style="left:${f}%">${l.tick}</span>`;
   })}
       </div>
@@ -772,6 +772,8 @@ var je = [
   "distance",
   "resting",
   "total",
+  "floors",
+  "daylight",
   "streak",
   "cardio",
   "goal",
@@ -787,7 +789,7 @@ var je = [
   "3m",
   "6m",
   "1y"
-], X = "synthwave", V = {
+], J = "synthwave", Y = {
   theme: {
     colors: {
       steps_end: "#a78bfa",
@@ -816,6 +818,8 @@ var je = [
       distance: "#4df3ff",
       resting: "#a46bff",
       total: "#ff5c8a",
+      floors: "#5df0a8",
+      daylight: "#ffe66d",
       streak: "#ffb224",
       cardio: "#4df3ff",
       goal: "#f1e8ff",
@@ -866,6 +870,8 @@ var je = [
       distance: "#32ade6",
       resting: "#5e5ce6",
       total: "#ff6482",
+      floors: "#30d158",
+      daylight: "#ffd60a",
       streak: "#ff9f0a",
       cardio: "#32ade6",
       fresh: "#30d158",
@@ -881,8 +887,8 @@ function Nt(e) {
   return Ot.test(t) ? t : void 0;
 }
 function We(e) {
-  const t = typeof e == "string" ? e : X;
-  return Object.prototype.hasOwnProperty.call(V, t) ? V[t] : V[X];
+  const t = typeof e == "string" ? e : J;
+  return Object.prototype.hasOwnProperty.call(Y, t) ? Y[t] : Y[J];
 }
 function Be(e) {
   return We(e).tiles ?? !1;
@@ -903,7 +909,7 @@ var Ge, Ce = "active-rings-card-editor", Ze = {
   name: "Title",
   preset: "Colour preset",
   show_rows: "A row for each ring",
-  show_today: "Today's distance and energy",
+  show_today: "Today's distance, energy, floors and daylight",
   show_steps: "Steps chart, average, streak and best day",
   show_exercise: "Exercise chart",
   show_workouts: "Recent workouts",
@@ -930,6 +936,8 @@ var Ge, Ce = "active-rings-card-editor", Ze = {
   distance: "Distance",
   resting: "Resting energy",
   total: "Total burn",
+  floors: "Floors climbed",
+  daylight: "Time in daylight",
   streak: "Goal streak",
   cardio: "Workout list: everything but the focus activity",
   goal: "Goal line on the charts",
@@ -1061,14 +1069,14 @@ var Ge, Ce = "active-rings-card-editor", Ze = {
       selector: { text: {} }
     }))
   }
-], Ve = class extends R {
+], Ve = class extends M {
   setConfig(e) {
     this._config = e;
   }
   render() {
     if (!this._config) return h;
     const e = {
-      preset: X,
+      preset: J,
       show_rows: !0,
       show_today: !0,
       show_steps: !0,
@@ -1131,6 +1139,8 @@ var zt = Xe`
     --_distance: var(--ar-distance, var(--active-rings-distance-color, #0ea5e9));
     --_resting: var(--ar-resting, var(--active-rings-resting-color, #8b5cf6));
     --_total: var(--ar-total, var(--active-rings-total-color, #ec4899));
+    --_floors: var(--ar-floors, var(--active-rings-floors-color, #84cc16));
+    --_daylight: var(--ar-daylight, var(--active-rings-daylight-color, #eab308));
     --_streak: var(--ar-streak, var(--active-rings-streak-color, #f59e0b));
     --_focus: var(--ar-focus, var(--active-rings-focus-color, #22c55e));
     --_cardio: var(--ar-cardio, var(--active-rings-cardio-color, #0ea5e9));
@@ -1586,6 +1596,12 @@ var zt = Xe`
   .k-total {
     --k: var(--_total);
   }
+  .k-floors {
+    --k: var(--_floors);
+  }
+  .k-daylight {
+    --k: var(--_daylight);
+  }
   .k-streak {
     --k: var(--_streak);
   }
@@ -2002,6 +2018,10 @@ var zt = Xe`
     .section.today .stats {
       grid-template-columns: repeat(4, minmax(0, 1fr));
     }
+    /* Five or six figures: two rows of three rather than four and a leftover. */
+    .section.today .stats.more {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
   }
 
   /* Between two and three columns each set is slim: rings above the rows */
@@ -2034,7 +2054,7 @@ var zt = Xe`
       transition: none;
     }
   }
-`, ne, Ht = "1.1.0", I = "active-rings-card", Ye = 36e5, C = 24 * Ye, Lt = [{
+`, ae, Ht = "1.2.0", I = "active-rings-card", Ye = 36e5, T = 24 * Ye, Lt = [{
   key: "today",
   label: "Today",
   heading: "Today",
@@ -2105,7 +2125,7 @@ var zt = Xe`
     about: "Your exercise minutes over the last seven days, today included.",
     scoring: "Full at your goal for seven days. The World Health Organization advises adults at least 150 minutes of moderate activity a week."
   }
-}, Y = {
+}, K = {
   "30d": {
     label: "30D",
     days: 30,
@@ -2139,7 +2159,7 @@ var zt = Xe`
     label: "1Y",
     days: 366
   }
-}, It = ["steps", "exercise"], jt = 2, Wt = 10, Me = 12, Bt = 6, Oe = (e) => Math.min(1, Math.max(0, e)), Ke = class extends R {
+}, It = ["steps", "exercise"], jt = 2, Wt = 10, Me = 12, Bt = 6, Oe = (e) => Math.min(1, Math.max(0, e)), Ke = class extends M {
   constructor() {
     super(), this._ticks = 0, this._token = 0, this._seriesTokens = {}, this._summary = null, this._series = {}, this._stepsRange = "30d", this._exerciseRange = "6m", this._hover = null, this._tip = null, this._tipAbove = !1, this._error = null, this._now = Date.now(), this._ready = !1;
   }
@@ -2228,17 +2248,17 @@ var zt = Xe`
   }
   _request(e) {
     if (e === "steps") {
-      const t = Y[this._stepsRange];
+      const t = K[this._stepsRange];
       return {
         metric: "steps",
         period: t.period,
-        start: Date.now() - t.days * C
+        start: Date.now() - t.days * T
       };
     }
     return {
       metric: "exercise",
       period: "week",
-      start: Date.now() - Re[this._exerciseRange].days * C
+      start: Date.now() - Re[this._exerciseRange].days * T
     };
   }
   _wanted(e) {
@@ -2290,10 +2310,14 @@ var zt = Xe`
     return this._config?.energy_unit === "kJ" ? "kJ" : "kcal";
   }
   get _energyFactor() {
-    return this._energyUnit === "kJ" ? $t : 1;
+    return this._energyUnit === "kJ" ? wt : 1;
   }
   _count(e) {
     return kt(e, this._language);
+  }
+  _minutes(e) {
+    const t = Math.round(Math.abs(e));
+    return t < 60 ? u`<b>${t}</b> min` : u`<b>${Math.floor(t / 60)}</b> h <b>${t % 60}</b> min`;
   }
   render() {
     const e = this._config;
@@ -2301,26 +2325,26 @@ var zt = Xe`
     const t = Dt(e.preset, e.colors, e.theme_background), s = e.entity ? this.hass?.states[e.entity] : void 0, r = this._summary;
     let i = "";
     e.entity ? this.hass && !s ? i = `Entity not found: ${e.entity}` : this._error ? i = this._error : r && !Object.keys(r.metrics).length && (i = "No activity data yet. The figures appear after the next sync.") : i = "Choose an ActiveRings entity in the card settings.";
-    const n = e.show_steps ? this._renderSteps() : h, o = e.show_exercise ? this._renderExercise() : h, a = e.show_workouts ? this._renderWorkouts() : h, c = [
+    const n = e.show_steps ? this._renderSteps() : h, o = e.show_exercise ? this._renderExercise() : h, a = e.show_workouts ? this._renderWorkouts() : h, d = [
       e.show_today ? this._renderToday() : h,
       n,
       o,
       a
-    ].filter((d) => d !== h), g = (n !== h ? 1 : 0) + (o !== h ? 1 : 0), l = [
-      `n${c.length}`,
+    ].filter((c) => c !== h), g = (n !== h ? 1 : 0) + (o !== h ? 1 : 0), l = [
+      `n${d.length}`,
       g === 1 ? "one-chart" : "",
       g === 2 && a !== h ? "three" : ""
     ].join(" ");
     return u`
-      <ha-card class=${e.tiles ?? Be(e.preset) ? "tiles" : ""} style=${wt(t)}>
+      <ha-card class=${e.tiles ?? Be(e.preset) ? "tiles" : ""} style=${$t(t)}>
         <div class="header">
           <span class="title">${e.name ?? "Activity"}</span>
           ${this._renderSynced()}
         </div>
         ${i ? u`<div class="message">${i}</div>` : h}
         <div class="body">
-          <div class="sets">${this._sets.map((d) => this._renderSet(d, e.show_rows !== !1))}</div>
-          ${c.length ? u`<div class="panels ${l}">${c}</div>` : h}
+          <div class="sets">${this._sets.map((c) => this._renderSet(c, e.show_rows !== !1))}</div>
+          ${d.length ? u`<div class="panels ${l}">${d}</div>` : h}
         </div>
       </ha-card>
     `;
@@ -2328,7 +2352,7 @@ var zt = Xe`
   _renderSynced() {
     const e = this._summary?.synced, t = Et(e, this._now), s = St(e, this._now);
     if (t === null || s === null) return h;
-    const r = t <= 120 ? "fresh" : t <= 360 ? "recent" : "stale", i = `Health data last arrived ${xe(Date.parse(e), this._language, this._timeZone)}`;
+    const r = t <= 120 ? "fresh" : t <= 360 ? "recent" : "stale", i = `Health data last arrived ${be(Date.parse(e), this._language, this._timeZone)}`;
     return u`<span class="age ${r}" title=${i}>${s === "now" ? "Synced just now" : `Synced ${s} ago`}</span>`;
   }
   _fraction(e) {
@@ -2403,14 +2427,14 @@ var zt = Xe`
       56,
       42
     ], n = e.rings.map((a) => {
-      const c = this._metric(a.metric);
+      const d = this._metric(a.metric);
       return {
         ring: a,
-        data: c,
-        score: p(c, "score"),
-        percent: p(c, "percent")
+        data: d,
+        score: p(d, "score"),
+        percent: p(d, "percent")
       };
-    }), o = `${e.label}: ${s === null ? "not available" : `${Math.round(s)} of 100`}. ` + n.map((a) => `${a.ring.label} ${b(a.percent)} % of the goal`).join(", ");
+    }), o = `${e.label}: ${s === null ? "not available" : `${Math.round(s)} of 100`}. ` + n.map((a) => `${a.ring.label} ${$(a.percent)} % of the goal`).join(", ");
     return u`
       <div class="group">
       <div class="set-head"><b>${e.heading}</b><span>${this._span(e.key)}</span><em>${e.note}</em></div>
@@ -2418,20 +2442,20 @@ var zt = Xe`
         <div class="rings ${r ? `b-${r}` : ""}" role="img" aria-label=${o}>
           <svg viewBox="0 0 160 160" aria-hidden="true">
             <defs>
-              ${n.map(({ ring: a }) => _e`
+              ${n.map(({ ring: a }) => ve`
                   <linearGradient id="ar-grad-${a.id}" class="c-${a.id}" gradientUnits="userSpaceOnUse"
                     x1="0" y1="0" x2="0" y2="160">
                     <stop offset="0" style="stop-color:currentColor"></stop>
                     <stop offset="1" style="stop-color:var(--end, currentColor)"></stop>
                   </linearGradient>`)}
             </defs>
-            ${n.map(({ ring: a, score: c }, g) => {
-      const l = i[g], d = 2 * Math.PI * l, f = this._fraction(c);
-      return _e`
+            ${n.map(({ ring: a, score: d }, g) => {
+      const l = i[g], c = 2 * Math.PI * l, f = this._fraction(d);
+      return ve`
                 <circle class="track c-${a.id}" cx="80" cy="80" r=${l} stroke-width="10"></circle>
                 <circle style="stroke:url(#ar-grad-${a.id})" class="fill c-${a.id} ${f <= 0 ? "empty" : ""}"
                   cx="80" cy="80" r=${l} stroke-width="10"
-                  stroke-dasharray=${d} stroke-dashoffset=${d * (1 - f)}></circle>`;
+                  stroke-dasharray=${c} stroke-dashoffset=${c * (1 - f)}></circle>`;
     })}
           </svg>
           <div class="center">
@@ -2440,8 +2464,8 @@ var zt = Xe`
           </div>
         </div>
         ${t ? u`<div class="rows">
-              ${n.map(({ ring: a, data: c, score: g, percent: l }) => {
-      const d = this._left(a, c);
+              ${n.map(({ ring: a, data: d, score: g, percent: l }) => {
+      const c = this._left(a, d);
       return u`
                   <div
                     class="row c-${a.id}"
@@ -2455,16 +2479,16 @@ var zt = Xe`
                     <div class="row-head">
                       <span class="dot"></span>
                       <span class="row-name">${a.label}</span>
-                      <span class="row-value"><b>${b(l)}</b>%</span>
+                      <span class="row-value"><b>${$(l)}</b>%</span>
                     </div>
                     ${e.key === "week" ? this._renderStrip(a) : u`<div class="bar">
                           <div class="bar-fill" style="width:${this._fraction(g) * 100}%"></div>
                         </div>`}
                     <div class="row-detail">
-                      <span>${this._reading(a, c)}</span
-                      ><span class=${d.reached ? "reached" : ""}>${d.text}</span>
+                      <span>${this._reading(a, d)}</span
+                      ><span class=${c.reached ? "reached" : ""}>${c.text}</span>
                     </div>
-                    ${this._tip === a.id ? this._renderInfo(a, c) : h}
+                    ${this._tip === a.id ? this._renderInfo(a, d) : h}
                   </div>
                 `;
     })}
@@ -2501,7 +2525,7 @@ var zt = Xe`
         return new Date(i).toLocaleDateString(t, n);
       }
     };
-    return `${r(this._now - 6 * C)} \u2013 ${r(this._now)}`;
+    return `${r(this._now - 6 * T)} \u2013 ${r(this._now)}`;
   }
   _renderStrip(e) {
     const t = this._week("exercise_week").map((o) => Number(o) || 0);
@@ -2538,9 +2562,9 @@ var zt = Xe`
     return u`
       <div class="strip" aria-hidden="true">
         ${s.map((o, a) => {
-      const c = this._ready ? Math.round(o.fill * 100) : 0;
+      const d = this._ready ? Math.round(o.fill * 100) : 0;
       return u`<span class="${o.on ? "on" : ""} ${a === 6 ? "now" : ""}"
-            ><i style="--f:${c}%"></i><u>${n(this._now - (6 - a) * C)}</u></span
+            ><i style="--f:${d}%"></i><u>${n(this._now - (6 - a) * T)}</u></span
           >`;
     })}
       </div>
@@ -2609,71 +2633,75 @@ var zt = Xe`
     const r = this._series[e];
     if (!r) return null;
     const i = this._language, n = this._timeZone, o = [], a = [];
-    let c = "";
-    r.forEach((l, d) => {
-      const f = l.start + Math.min(C / 2, (l.end - l.start) / 2), _ = E(f, n);
-      let v, O = "";
+    let d = "";
+    r.forEach((l, c) => {
+      const f = l.start + Math.min(T / 2, (l.end - l.start) / 2), _ = C(f, n);
+      let v, y = "";
       if (t === "day")
-        v = H(f, i, n), (r.length - 1 - d) % 7 === 0 && (O = `${Number(_.slice(8, 10))} ${this._monthShort(f)}`);
+        v = H(f, i, n), (r.length - 1 - c) % 7 === 0 && (y = `${Number(_.slice(8, 10))} ${this._monthShort(f)}`);
       else if (t === "week") {
-        v = `Week of ${ye(f, i, n)}`;
-        const S = _.slice(0, 7);
-        c && S !== c && (O = this._monthShort(f)), c = S;
+        v = `Week of ${xe(f, i, n)}`;
+        const E = _.slice(0, 7);
+        d && E !== d && (y = this._monthShort(f)), d = E;
       } else {
-        const S = l.start + (l.end - l.start) / 2;
-        v = this._monthLong(S), E(S, n).slice(5, 7) === "01" && (O = E(S, n).slice(0, 4));
+        const E = l.start + (l.end - l.start) / 2;
+        v = this._monthLong(E), C(E, n).slice(5, 7) === "01" && (y = C(E, n).slice(0, 4));
       }
-      O && a.push(d), o.push({
+      y && a.push(c), o.push({
         value: s ? l.value / l.days : l.value,
         title: s && t !== "day" ? `${v} \xB7 average a day` : v,
-        tick: O,
+        tick: y,
         running: l.end > this._now
       });
     });
     const g = Math.ceil(a.length / Bt);
-    return g > 1 && a.forEach((l, d) => {
-      (a.length - 1 - d) % g && (o[l].tick = "");
+    return g > 1 && a.forEach((l, c) => {
+      (a.length - 1 - c) % g && (o[l].tick = "");
     }), o;
   }
   _renderToday() {
     if (!this._summary) return h;
-    const e = this._metric("distance"), t = this._metric("active_energy"), s = this._metric("resting_energy"), r = this._metric("total_energy");
-    if ([
+    const e = this._metric("distance"), t = this._metric("active_energy"), s = this._metric("resting_energy"), r = this._metric("total_energy"), i = this._metric("floors"), n = this._metric("daylight"), o = [
       e,
       t,
       s,
-      r
-    ].every((l) => p(l) === null)) return h;
-    const i = this._miles, n = i ? Z : 1, o = i ? "mi" : "km", a = this._energyFactor, c = this._energyUnit, g = (l, d) => {
-      const f = p(l, "average_7d");
-      return f === null ? "" : `7-day average ${d(f)}`;
+      r,
+      i,
+      n
+    ].filter((_) => p(_) !== null).length;
+    if (!o) return h;
+    const a = this._miles, d = a ? Z : 1, g = a ? "mi" : "km", l = this._energyFactor, c = this._energyUnit, f = (_, v) => {
+      const y = p(_, "average_7d");
+      return y === null ? "" : `7-day average ${v(y)}`;
     };
     return u`
       <div class="section today">
         <div class="section-head"><span>Today</span></div>
-        <div class="stats">
-          ${p(e) !== null ? this._stat("distance", "Distance", u`<b>${b(p(e) * n, 1)}</b> ${o}`, g(e, (l) => `${b(l * n, 1)} ${o}`)) : h}
-          ${p(t) !== null ? this._stat("energy", "Active energy", u`<b>${this._count(p(t) * a)}</b> ${c}`, g(t, (l) => `${this._count(l * a)}`)) : h}
-          ${p(s) !== null ? this._stat("resting", "Resting energy", u`<b>${this._count(p(s) * a)}</b> ${c}`, "What your body uses at rest") : h}
-          ${p(r) !== null ? this._stat("total", "Total burn", u`<b>${this._count(p(r) * a)}</b> ${c}`, g(r, (l) => `${this._count(l * a)}`)) : h}
+        <div class="stats ${o > 4 ? "more" : ""}">
+          ${p(e) !== null ? this._stat("distance", "Distance", u`<b>${$(p(e) * d, 1)}</b> ${g}`, f(e, (_) => `${$(_ * d, 1)} ${g}`)) : h}
+          ${p(t) !== null ? this._stat("energy", "Active energy", u`<b>${this._count(p(t) * l)}</b> ${c}`, f(t, (_) => `${this._count(_ * l)}`)) : h}
+          ${p(s) !== null ? this._stat("resting", "Resting energy", u`<b>${this._count(p(s) * l)}</b> ${c}`, "What your body uses at rest") : h}
+          ${p(r) !== null ? this._stat("total", "Total burn", u`<b>${this._count(p(r) * l)}</b> ${c}`, f(r, (_) => `${this._count(_ * l)}`)) : h}
+          ${p(i) !== null ? this._stat("floors", "Floors climbed", u`<b>${this._count(p(i))}</b> ${Math.round(p(i)) === 1 ? "floor" : "floors"}`, f(i, (_) => `${this._count(_)}`)) : h}
+          ${p(n) !== null ? this._stat("daylight", "Time in daylight", this._minutes(p(n)), f(n, (_) => V(_))) : h}
         </div>
       </div>
     `;
   }
   _renderSteps() {
     if (!this._summary) return h;
-    const e = this._metric("steps"), t = this._metric("steps_average"), s = this._metric("steps_streak"), r = this._metric("steps_best"), i = Y[this._stepsRange], n = this._bars("steps", i.period, !0);
+    const e = this._metric("steps"), t = this._metric("steps_average"), s = this._metric("steps_streak"), r = this._metric("steps_best"), i = K[this._stepsRange], n = this._bars("steps", i.period, !0);
     if (p(e) === null && !n?.length) return h;
-    const o = p(e, "goal") ?? p(t, "goal"), a = p(s), c = p(s, "best"), g = r?.date ? Date.parse(`${String(r.date).slice(0, 10)}T12:00:00`) : NaN, l = p(t, "average_30d");
+    const o = p(e, "goal") ?? p(t, "goal"), a = p(s), d = p(s, "best"), g = r?.date ? Date.parse(`${String(r.date).slice(0, 10)}T12:00:00`) : NaN, l = p(t, "average_30d");
     return u`
       <div class="section steps">
         <div class="section-head">
           <span>Steps</span>
-          ${this._seg("Period of the steps chart", Se.map((d) => ({
-      value: d,
-      label: Y[d].label
-    })), this._stepsRange, (d) => {
-      this._stepsRange = d, this._hover = null, this._series = {
+          ${this._seg("Period of the steps chart", Se.map((c) => ({
+      value: c,
+      label: K[c].label
+    })), this._stepsRange, (c) => {
+      this._stepsRange = c, this._hover = null, this._series = {
         ...this._series,
         steps: void 0
       }, this._loadSeries("steps");
@@ -2683,17 +2711,17 @@ var zt = Xe`
       kind: "k-steps",
       bars: n,
       goal: o,
-      format: (d) => `${this._count(d)} steps`,
+      format: (c) => `${this._count(c)} steps`,
       label: i.period === "day" ? "Steps" : "A day",
       hover: this._hoverOf("steps"),
-      onHover: (d) => this._setHover("steps", d),
+      onHover: (c) => this._setHover("steps", c),
       description: i.period === "day" ? "Steps on each day" : `Average steps a day in each ${i.period}`
     })}
         ${n?.length && i.period !== "day" ? u`<div class="chart-note">Average steps a day in each ${i.period}</div>` : h}
         <div class="stats" style="margin-top:12px">
           ${p(t) !== null ? this._stat("steps", "7-day average", u`<b>${this._count(p(t))}</b> a day`, l !== null ? `30-day average ${this._count(l)}` : "") : h}
-          ${a !== null ? this._stat("streak", "Goal streak", u`<b>${Math.round(a)}</b> ${Math.round(a) === 1 ? "day" : "days"}`, c !== null && c > 0 ? `Longest in a year ${Math.round(c)}` : "") : h}
-          ${p(r) !== null ? this._stat("energy", "Best day", u`<b>${this._count(p(r))}</b>`, Number.isFinite(g) ? ye(g, this._language) : "") : h}
+          ${a !== null ? this._stat("streak", "Goal streak", u`<b>${Math.round(a)}</b> ${Math.round(a) === 1 ? "day" : "days"}`, d !== null && d > 0 ? `Longest in a year ${Math.round(d)}` : "") : h}
+          ${p(r) !== null ? this._stat("energy", "Best day", u`<b>${this._count(p(r))}</b>`, Number.isFinite(g) ? xe(g, this._language) : "") : h}
         </div>
       </div>
     `;
@@ -2735,13 +2763,13 @@ var zt = Xe`
     `;
   }
   _when(e) {
-    const t = this._language, s = this._timeZone, r = E(e, s);
-    return r === E(this._now, s) ? `Today ${me(e, t, s)}` : r === E(this._now - C, s) ? `Yesterday ${me(e, t, s)}` : xe(e, t, s);
+    const t = this._language, s = this._timeZone, r = C(e, s);
+    return r === C(this._now, s) ? `Today ${ye(e, t, s)}` : r === C(this._now - T, s) ? `Yesterday ${ye(e, t, s)}` : be(e, t, s);
   }
   _workoutDetail(e) {
     const t = [], s = this._miles, r = m(e.distance_km);
     if (r !== null && r >= 0.05) {
-      t.push(`${b(r * (s ? Z : 1), 1)} ${s ? "mi" : "km"}`);
+      t.push(`${$(r * (s ? Z : 1), 1)} ${s ? "mi" : "km"}`);
       const o = m(e.pace_min_per_km);
       o !== null && o > 0 && t.push(`${At(s ? o / Z : o)} /${s ? "mi" : "km"}`);
     }
@@ -2750,7 +2778,7 @@ var zt = Xe`
     const n = m(e.heart_rate_avg);
     if (n !== null) {
       const o = m(e.heart_rate_max);
-      t.push(`${b(n)} bpm${o !== null ? ` (max ${b(o)})` : ""}`);
+      t.push(`${$(n)} bpm${o !== null ? ` (max ${$(o)})` : ""}`);
     }
     return t.join(" \xB7 ");
   }
@@ -2759,32 +2787,32 @@ var zt = Xe`
     if (!e) return h;
     const t = this._metric("workouts_week"), s = Math.min(Me, Math.max(1, Math.round(m(this._config?.workouts_shown) ?? 5))), r = e.workouts.filter((g) => g && typeof g == "object" && typeof g.type == "string" && Number.isFinite(Date.parse(String(g.start)))).slice(0, s);
     if (!r.length && !t && !e.workouts_since) return h;
-    const i = p(t, "days_known"), n = e.workouts_since ? Date.parse(`${e.workouts_since.slice(0, 10)}T12:00:00`) : NaN, o = p(t), a = p(t, "minutes"), c = o !== null ? `Last 7 days: ${Math.round(o)} ${Math.round(o) === 1 ? "workout" : "workouts"}` + (a !== null && o > 0 ? ` \xB7 ${$e(a)}` : "") + (i !== null && i < 7 && Number.isFinite(n) ? ` \xB7 counting since ${H(n, this._language)}` : "") : "";
+    const i = p(t, "days_known"), n = e.workouts_since ? Date.parse(`${e.workouts_since.slice(0, 10)}T12:00:00`) : NaN, o = p(t), a = p(t, "minutes"), d = o !== null ? `Last 7 days: ${Math.round(o)} ${Math.round(o) === 1 ? "workout" : "workouts"}` + (a !== null && o > 0 ? ` \xB7 ${V(a)}` : "") + (i !== null && i < 7 && Number.isFinite(n) ? ` \xB7 counting since ${H(n, this._language)}` : "") : "";
     return u`
       <div class="section workouts">
         <div class="section-head"><span>Workouts</span></div>
         ${r.length ? u`<ul class="workouts-list">
               ${r.map((g) => {
-      const l = m(g.minutes), d = this._workoutDetail(g);
+      const l = m(g.minutes), c = this._workoutDetail(g);
       return u`<li class="workout k-${g.focus === !0 ? "focus" : "cardio"}">
                   <span class="dot"></span>
                   <span class="workout-name"
                     >${we(g.type)}
-                    ${l !== null ? u`<small>${` \xB7 ${$e(l)}`}</small>` : h}</span
+                    ${l !== null ? u`<small>${` \xB7 ${V(l)}`}</small>` : h}</span
                   >
                   <span class="workout-when">${this._when(Date.parse(g.start))}</span>
-                  ${d ? u`<span class="workout-detail">${d}</span>` : h}
+                  ${c ? u`<span class="workout-detail">${c}</span>` : h}
                 </li>`;
     })}
             </ul>` : u`<div class="empty-note">No workouts yet. They appear here after the next sync.</div>`}
-        ${c ? u`<div class="workouts-foot">${c}</div>` : h}
+        ${d ? u`<div class="workouts-foot">${d}</div>` : h}
       </div>
     `;
   }
 };
-ne = Ke;
-ne.styles = zt;
-ne.properties = {
+ae = Ke;
+ae.styles = zt;
+ae.properties = {
   hass: { attribute: !1 },
   _config: { state: !0 },
   _summary: { state: !0 },

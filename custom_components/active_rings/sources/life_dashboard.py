@@ -5,8 +5,10 @@ Life Dashboard gives every value its own sensor (unique id
 named ``life_dashboard:<entry id>_<key>``. Its "today" sensors say in the
 attribute ``date`` which day their total is for. The sensors Exercise today
 and Exercise yesterday list that day's workouts in the attribute ``sessions``.
-Life Dashboard 1.5.0 and newer also keeps the workouts from before those two
-days and returns them all with its action ``life_dashboard.get_workouts``.
+Life Dashboard 1.8.0 and newer also has floors climbed and time in daylight
+for a phone that sends them. Life Dashboard 1.5.0 and newer also keeps the
+workouts from before those two days and returns them all with its action
+``life_dashboard.get_workouts``.
 """
 
 from __future__ import annotations
@@ -17,17 +19,19 @@ from datetime import date, datetime, tzinfo
 from typing import Any
 
 import voluptuous as vol
-from homeassistant.const import ATTR_UNIT_OF_MEASUREMENT, UnitOfLength
+from homeassistant.const import ATTR_UNIT_OF_MEASUREMENT, UnitOfLength, UnitOfTime
 from homeassistant.core import HomeAssistant, State
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers import entity_registry as er
-from homeassistant.util.unit_conversion import DistanceConverter
+from homeassistant.util.unit_conversion import DistanceConverter, DurationConverter
 
 from ..activity import number
 from ..const import (
     ACTIVE_ENERGY,
+    DAYLIGHT,
     DISTANCE,
     EXERCISE,
+    FLOORS,
     LAST_SYNC,
     LIMITS,
     MAX_WORKOUTS,
@@ -56,6 +60,8 @@ UNIQUE_ID_KEYS: dict[str, tuple[str, ...]] = {
     "active_calories_today": (ACTIVE_ENERGY,),
     "total_calories_today": (TOTAL_ENERGY,),
     "exercise_today": (EXERCISE, WORKOUTS_TODAY),
+    "floors_climbed_today": (FLOORS,),
+    "time_in_daylight_today": (DAYLIGHT,),
     "exercise_yesterday": (WORKOUTS_YESTERDAY,),
     "last_health_sync": (LAST_SYNC,),
 }
@@ -67,6 +73,14 @@ STATISTIC_KEYS = {
     TOTAL_ENERGY: "total_calories",
     # Named after minutes, kept in hours: the recorder converts it.
     EXERCISE: "exercise_minutes",
+    FLOORS: "floors_climbed",
+    # Kept in hours too.
+    DAYLIGHT: "time_in_daylight",
+}
+# The totals read in a fixed unit, whatever unit the sensor is shown in.
+_CONVERTED = {
+    DISTANCE: (DistanceConverter, UnitOfLength.KILOMETERS),
+    DAYLIGHT: (DurationConverter, UnitOfTime.MINUTES),
 }
 
 
@@ -113,11 +127,12 @@ class LifeDashboardSource:
         value = number(state.state)
         if value is None:
             return None
-        if metric == DISTANCE:
+        if metric in _CONVERTED:
+            converter, wanted = _CONVERTED[metric]
             unit = state.attributes.get(ATTR_UNIT_OF_MEASUREMENT)
-            if isinstance(unit, str) and unit in DistanceConverter.VALID_UNITS:
+            if isinstance(unit, str) and unit in converter.VALID_UNITS:
                 try:
-                    value = DistanceConverter.convert(value, unit, UnitOfLength.KILOMETERS)
+                    value = converter.convert(value, unit, wanted)
                 except ValueError:
                     return None
         value = number(value, LIMITS.get(metric))
