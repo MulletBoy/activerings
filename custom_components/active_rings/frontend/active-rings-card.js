@@ -1,12 +1,12 @@
-var L = globalThis, Q = L.ShadowRoot && (L.ShadyCSS === void 0 || L.ShadyCSS.nativeShadow) && "adoptedStyleSheets" in Document.prototype && "replace" in CSSStyleSheet.prototype, ee = /* @__PURE__ */ Symbol(), oe = /* @__PURE__ */ new WeakMap(), Ne = class {
+var L = globalThis, ee = L.ShadowRoot && (L.ShadyCSS === void 0 || L.ShadyCSS.nativeShadow) && "adoptedStyleSheets" in Document.prototype && "replace" in CSSStyleSheet.prototype, te = /* @__PURE__ */ Symbol(), oe = /* @__PURE__ */ new WeakMap(), Ne = class {
   constructor(e, t, s) {
-    if (this._$cssResult$ = !0, s !== ee) throw Error("CSSResult is not constructable. Use `unsafeCSS` or `css` instead.");
+    if (this._$cssResult$ = !0, s !== te) throw Error("CSSResult is not constructable. Use `unsafeCSS` or `css` instead.");
     this.cssText = e, this.t = t;
   }
   get styleSheet() {
     let e = this.o;
     const t = this.t;
-    if (Q && e === void 0) {
+    if (ee && e === void 0) {
       const s = t !== void 0 && t.length === 1;
       s && (e = oe.get(t)), e === void 0 && ((this.o = e = new CSSStyleSheet()).replaceSync(this.cssText), s && oe.set(t, e));
     }
@@ -15,20 +15,20 @@ var L = globalThis, Q = L.ShadowRoot && (L.ShadyCSS === void 0 || L.ShadyCSS.nat
   toString() {
     return this.cssText;
   }
-}, qe = (e) => new Ne(typeof e == "string" ? e : e + "", void 0, ee), Xe = (e, ...t) => {
+}, qe = (e) => new Ne(typeof e == "string" ? e : e + "", void 0, te), Xe = (e, ...t) => {
   const s = e.length === 1 ? e[0] : t.reduce((r, i, n) => r + ((o) => {
     if (o._$cssResult$ === !0) return o.cssText;
     if (typeof o == "number") return o;
     throw Error("Value passed to 'css' function must be a 'css' function result: " + o + ". Use 'unsafeCSS' to pass non-literal values, but take care to ensure page security.");
   })(i) + e[n + 1], e[0]);
-  return new Ne(s, e, ee);
+  return new Ne(s, e, te);
 }, Je = (e, t) => {
-  if (Q) e.adoptedStyleSheets = t.map((s) => s instanceof CSSStyleSheet ? s : s.styleSheet);
+  if (ee) e.adoptedStyleSheets = t.map((s) => s instanceof CSSStyleSheet ? s : s.styleSheet);
   else for (const s of t) {
     const r = document.createElement("style"), i = L.litNonce;
     i !== void 0 && r.setAttribute("nonce", i), r.textContent = s.cssText, e.appendChild(r);
   }
-}, le = Q ? (e) => e : (e) => e instanceof CSSStyleSheet ? ((t) => {
+}, le = ee ? (e) => e : (e) => e instanceof CSSStyleSheet ? ((t) => {
   let s = "";
   for (const r of t.cssRules) s += r.cssText;
   return qe(s);
@@ -262,13 +262,13 @@ var R = class extends HTMLElement {
   }
 };
 R.elementStyles = [], R.shadowRootOptions = { mode: "open" }, R[P("elementProperties")] = /* @__PURE__ */ new Map(), R[P("finalized")] = /* @__PURE__ */ new Map(), at?.({ ReactiveElement: R }), (j.reactiveElementVersions ??= []).push("2.1.2");
-var te = globalThis, he = (e) => e, F = te.trustedTypes, ue = F ? F.createPolicy("lit-html", { createHTML: (e) => e }) : void 0, Pe = "$lit$", x = `lit$${Math.random().toFixed(9).slice(2)}$`, Ue = "?" + x, ot = `<${Ue}>`, A = document, U = () => A.createComment(""), z = (e) => e === null || typeof e != "object" && typeof e != "function", se = Array.isArray, lt = (e) => se(e) || typeof e?.[Symbol.iterator] == "function", G = `[ 	
+var X = globalThis, he = (e) => e, F = X.trustedTypes, ue = F ? F.createPolicy("lit-html", { createHTML: (e) => e }) : void 0, Pe = "$lit$", x = `lit$${Math.random().toFixed(9).slice(2)}$`, Ue = "?" + x, ot = `<${Ue}>`, A = document, U = () => A.createComment(""), z = (e) => e === null || typeof e != "object" && typeof e != "function", se = Array.isArray, lt = (e) => se(e) || typeof e?.[Symbol.iterator] == "function", G = `[ 	
 \f\r]`, N = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, pe = /-->/g, ge = />/g, b = RegExp(`>|${G}(?:([^\\s"'>=/]+)(${G}*=${G}*(?:[^ 	
 \f\r"'\`<>=]|("|')|))|$)`, "g"), fe = /'/g, _e = /"/g, ze = /^(?:script|style|textarea|title)$/i, re = (e) => (t, ...s) => ({
   _$litType$: e,
   strings: t,
   values: s
-}), u = re(1), ve = re(2), Gt = re(3), S = /* @__PURE__ */ Symbol.for("lit-noChange"), h = /* @__PURE__ */ Symbol.for("lit-nothing"), me = /* @__PURE__ */ new WeakMap(), k = A.createTreeWalker(A, 129);
+}), u = re(1), ve = re(2), Wt = re(3), S = /* @__PURE__ */ Symbol.for("lit-noChange"), h = /* @__PURE__ */ Symbol.for("lit-nothing"), me = /* @__PURE__ */ new WeakMap(), k = A.createTreeWalker(A, 129);
 function He(e, t) {
   if (!se(e) || !e.hasOwnProperty("raw")) throw Error("invalid template strings array");
   return ue !== void 0 ? ue.createHTML(t) : t;
@@ -284,7 +284,7 @@ var ct = (e, t) => {
     n += o === N ? d + ot : c >= 0 ? (r.push(g), d.slice(0, c) + Pe + d.slice(c) + x + _) : d + x + (c === -2 ? a : _);
   }
   return [He(e, n + (e[s] || "<?>") + (t === 2 ? "</svg>" : t === 3 ? "</math>" : "")), r];
-}, X = class Le {
+}, J = class Le {
   constructor({ strings: t, _$litType$: s }, r) {
     let i;
     this.parts = [];
@@ -403,7 +403,7 @@ var dt = class {
     this._$AH !== h && z(this._$AH) ? this._$AA.nextSibling.data = t : this.T(A.createTextNode(t)), this._$AH = t;
   }
   $(t) {
-    const { values: s, _$litType$: r } = t, i = typeof r == "number" ? this._$AC(t) : (r.el === void 0 && (r.el = X.createElement(He(r.h, r.h[0]), this.options)), r);
+    const { values: s, _$litType$: r } = t, i = typeof r == "number" ? this._$AC(t) : (r.el === void 0 && (r.el = J.createElement(He(r.h, r.h[0]), this.options)), r);
     if (this._$AH?._$AD === i) this._$AH.p(s);
     else {
       const n = new dt(i, this), o = n.u(this.options);
@@ -412,7 +412,7 @@ var dt = class {
   }
   _$AC(t) {
     let s = me.get(t.strings);
-    return s === void 0 && me.set(t.strings, s = new X(t)), s;
+    return s === void 0 && me.set(t.strings, s = new J(t)), s;
   }
   k(t) {
     se(this._$AH) || (this._$AH = [], this._$AR());
@@ -490,9 +490,9 @@ var dt = class {
   _$AI(e) {
     O(this, e);
   }
-}, ft = te.litHtmlPolyfillSupport;
-ft?.(X, ie), (te.litHtmlVersions ??= []).push("3.3.3");
-var _t = (e, t, s) => {
+};
+(0, X.litHtmlPolyfillSupport)?.(J, ie), (X.litHtmlVersions ??= []).push("3.3.3");
+var ft = (e, t, s) => {
   const r = s?.renderBefore ?? t;
   let i = r._$litPart$;
   if (i === void 0) {
@@ -510,7 +510,7 @@ var _t = (e, t, s) => {
   }
   update(e) {
     const t = this.render();
-    this.hasUpdated || (this.renderOptions.isConnected = this.isConnected), super.update(e), this._$Do = _t(t, this.renderRoot, this.renderOptions);
+    this.hasUpdated || (this.renderOptions.isConnected = this.isConnected), super.update(e), this._$Do = ft(t, this.renderRoot, this.renderOptions);
   }
   connectedCallback() {
     super.connectedCallback(), this._$Do?.setConnected(!0);
@@ -523,20 +523,19 @@ var _t = (e, t, s) => {
   }
 };
 M._$litElement$ = !0, M.finalized = !0, ne.litElementHydrateSupport?.({ LitElement: M });
-var vt = ne.litElementPolyfillSupport;
-vt?.({ LitElement: M });
+(0, ne.litElementPolyfillSupport)?.({ LitElement: M });
 (ne.litElementVersions ??= []).push("4.2.2");
-var mt = {
+var _t = {
   ATTRIBUTE: 1,
   CHILD: 2,
   PROPERTY: 3,
   BOOLEAN_ATTRIBUTE: 4,
   EVENT: 5,
   ELEMENT: 6
-}, yt = (e) => (...t) => ({
+}, vt = (e) => (...t) => ({
   _$litDirective$: e,
   values: t
-}), xt = class {
+}), mt = class {
   constructor(e) {
   }
   get _$AU() {
@@ -551,9 +550,9 @@ var mt = {
   update(e, t) {
     return this.render(...t);
   }
-}, Ie = "important", bt = " !" + Ie, $t = yt(class extends xt {
+}, Ie = "important", yt = " !" + Ie, xt = vt(class extends mt {
   constructor(e) {
-    if (super(e), e.type !== mt.ATTRIBUTE || e.name !== "style" || e.strings?.length > 2) throw Error("The `styleMap` directive must be used in the `style` attribute and must be the only part in the attribute.");
+    if (super(e), e.type !== _t.ATTRIBUTE || e.name !== "style" || e.strings?.length > 2) throw Error("The `styleMap` directive must be used in the `style` attribute and must be the only part in the attribute.");
   }
   render(e) {
     return Object.keys(e).reduce((t, s) => {
@@ -569,14 +568,14 @@ var mt = {
       const i = t[r];
       if (i != null) {
         this.ft.add(r);
-        const n = typeof i == "string" && i.endsWith(bt);
+        const n = typeof i == "string" && i.endsWith(yt);
         r.includes("-") || n ? s.setProperty(r, n ? i.slice(0, -11) : i, n ? Ie : "") : s[r] = i;
       }
     }
     return S;
   }
-}), Z = 0.6213711922, wt = 4.184;
-function kt(e, t) {
+}), Z = 0.6213711922, bt = 4.184;
+function $t(e, t) {
   if (e === null) return "--";
   try {
     return Math.round(e).toLocaleString(t, { maximumFractionDigits: 0 });
@@ -584,7 +583,7 @@ function kt(e, t) {
     return String(Math.round(e));
   }
 }
-function At(e) {
+function wt(e) {
   const t = Math.round(e * 60);
   return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`;
 }
@@ -599,13 +598,13 @@ function p(e, t = "value") {
 function $(e, t = 0) {
   return e === null ? "--" : e.toFixed(t);
 }
-function St(e, t) {
+function kt(e, t) {
   const s = e ? Date.parse(e) : NaN;
   if (!Number.isFinite(s)) return null;
   const r = Math.max(0, Math.round((t - s) / 6e4));
   return r < 1 ? "now" : r < 60 ? `${r}m` : r < 2880 ? `${Math.round(r / 60)}h` : `${Math.round(r / 1440)}d`;
 }
-function Et(e, t) {
+function At(e, t) {
   const s = e ? Date.parse(e) : NaN;
   return Number.isFinite(s) ? Math.max(0, (t - s) / 6e4) : null;
 }
@@ -679,13 +678,13 @@ function V(e) {
   const t = Math.round(Math.abs(e));
   return t < 60 ? `${t} min` : `${Math.floor(t / 60)}h ${String(t % 60).padStart(2, "0")}m`;
 }
-var Ct = [
+var St = [
   1,
   2,
   2.5,
   5
 ];
-function Tt(e, t, s = 1) {
+function Et(e, t, s = 1) {
   if (!Number.isFinite(e) || !Number.isFinite(t) || t < e) return {
     bottom: 0,
     top: 1
@@ -695,7 +694,7 @@ function Tt(e, t, s = 1) {
     e = n - s / 2, t = n + s / 2;
   }
   const r = t - e, i = 10 ** Math.floor(Math.log10(r / 8));
-  for (const n of [i, i * 10]) for (const o of Ct) {
+  for (const n of [i, i * 10]) for (const o of St) {
     const a = o * n, d = Math.floor(e / a + 1e-9) * a;
     let g = Math.ceil((t - d) / a - 1e-9);
     if (g % 2 && (g += 1), g <= 8) return {
@@ -711,21 +710,21 @@ function Tt(e, t, s = 1) {
 function ke(e) {
   return Math.abs(e - Math.round(e)) < 1e-6 ? String(Math.round(e)) : e.toFixed(1);
 }
-var Rt = (e, t = 0, s = 100) => Math.min(s, Math.max(t, e));
-function Mt(e, t) {
+var Ct = (e, t = 0, s = 100) => Math.min(s, Math.max(t, e));
+function Tt(e, t) {
   return t >= 1e4 && e !== 0 ? `${ke(e / 1e3)}k` : ke(e);
 }
 function Ae(e) {
   const t = e.bars.filter((l) => Number.isFinite(l.value) && l.value >= 0).slice(-160);
   if (!t.length) return u`<div class="chart-empty">Nothing recorded in this period yet.</div>`;
-  const s = typeof e.goal == "number" && e.goal > 0 ? e.goal : null, r = Math.max(...t.map((l) => l.value), s ?? 0, 1), { top: i } = Tt(0, r, 1), n = (l) => Rt(l / i * 100), o = 100 / t.length, a = e.hover !== null ? t[e.hover] : void 0, d = a && e.hover !== null ? (e.hover + 0.5) * o : 0, g = [
+  const s = typeof e.goal == "number" && e.goal > 0 ? e.goal : null, r = Math.max(...t.map((l) => l.value), s ?? 0, 1), { top: i } = Et(0, r, 1), n = (l) => Ct(l / i * 100), o = 100 / t.length, a = e.hover !== null ? t[e.hover] : void 0, d = a && e.hover !== null ? (e.hover + 0.5) * o : 0, g = [
     i,
     i / 2,
     0
   ];
   return u`
     <div class="chart ${e.kind}">
-      <div class="yaxis">${g.map((l) => u`<span>${Mt(l, i)}</span>`)}</div>
+      <div class="yaxis">${g.map((l) => u`<span>${Tt(l, i)}</span>`)}</div>
       <div class="plot" role="img" aria-label=${e.description} @pointerleave=${() => e.onHover(null)}>
         ${g.map((l, c) => u`<div class="grid" style="top:${c * 50}%"></div>`)}
         ${s !== null ? u`<div class="goal" style="bottom:${n(s)}%"><span>Goal</span></div>` : h}
@@ -789,7 +788,7 @@ var je = [
   "3m",
   "6m",
   "1y"
-], J = "synthwave", Y = {
+], Q = "synthwave", Y = {
   theme: {
     colors: {
       steps_end: "#a78bfa",
@@ -880,26 +879,26 @@ var je = [
     },
     tiles: !0
   }
-}, Ot = /^(#[0-9a-f]{3,8}|[a-z]+|(rgb|rgba|hsl|hsla)\([0-9.,%\s/deg-]+\)|var\(--[a-z0-9-]+\))$/i;
-function Nt(e) {
+}, Rt = /^(#[0-9a-f]{3,8}|[a-z]+|(rgb|rgba|hsl|hsla)\([0-9.,%\s/deg-]+\)|var\(--[a-z0-9-]+\))$/i;
+function Mt(e) {
   if (typeof e != "string") return;
   const t = e.trim();
-  return Ot.test(t) ? t : void 0;
+  return Rt.test(t) ? t : void 0;
 }
 function We(e) {
-  const t = typeof e == "string" ? e : J;
-  return Object.prototype.hasOwnProperty.call(Y, t) ? Y[t] : Y[J];
+  const t = typeof e == "string" ? e : Q;
+  return Object.prototype.hasOwnProperty.call(Y, t) ? Y[t] : Y[Q];
 }
 function Be(e) {
   return We(e).tiles ?? !1;
 }
-function Dt(e, t, s = !1) {
+function Ot(e, t, s = !1) {
   const r = We(e), i = {
     ...r.vars ?? {},
     ...s ? {} : r.background ?? {}
   };
   for (const n of je) {
-    const o = Nt(t?.[n]) ?? r.colors[n];
+    const o = Mt(t?.[n]) ?? r.colors[n];
     o && (i[`--ar-${n.replace("_", "-")}`] = o);
   }
   return i;
@@ -944,7 +943,7 @@ var Ge, Ce = "active-rings-card-editor", Ze = {
   fresh: "Good: synced recently, set complete",
   recent: "Fair: synced hours ago, set nearly complete",
   stale: "Poor: synced long ago"
-}, Pt = {
+}, Nt = {
   entity: "Any entity of the ActiveRings device. The card reads all its figures from the integration.",
   colors: "Any CSS colour, for example #ff2fd6. Leave a field empty to use the preset.",
   theme_background: "Off: the Synthwave preset paints its own dark card.",
@@ -959,7 +958,7 @@ var Ge, Ce = "active-rings-card-editor", Ze = {
     mode: "dropdown",
     options: t
   } }
-}), Ut = [
+}), Dt = [
   {
     name: "entity",
     required: !0,
@@ -1076,7 +1075,7 @@ var Ge, Ce = "active-rings-card-editor", Ze = {
   render() {
     if (!this._config) return h;
     const e = {
-      preset: J,
+      preset: Q,
       show_rows: !0,
       show_today: !0,
       show_steps: !0,
@@ -1094,9 +1093,9 @@ var Ge, Ce = "active-rings-card-editor", Ze = {
       <ha-form
         .hass=${this.hass}
         .data=${e}
-        .schema=${Ut}
+        .schema=${Dt}
         .computeLabel=${(t) => Ze[t.name] ?? t.name}
-        .computeHelper=${(t) => Pt[t.name]}
+        .computeHelper=${(t) => Nt[t.name]}
         @value-changed=${this._valueChanged}
       ></ha-form>
     `;
@@ -1123,7 +1122,7 @@ Ge.properties = {
   _config: { state: !0 }
 };
 customElements.get(Ce) || customElements.define(Ce, Ve);
-var zt = Xe`
+var Pt = Xe`
   :host {
     display: block;
     container-type: inline-size;
@@ -2054,7 +2053,7 @@ var zt = Xe`
       transition: none;
     }
   }
-`, ae, Ht = "1.2.0", I = "active-rings-card", Ye = 36e5, T = 24 * Ye, Lt = [{
+`, ae, Ut = "1.2.0", I = "active-rings-card", Ye = 36e5, T = 24 * Ye, zt = [{
   key: "today",
   label: "Today",
   heading: "Today",
@@ -2104,7 +2103,7 @@ var zt = Xe`
   pilates: "Pilates",
   hiit: "HIIT",
   dancing: "Dancing"
-}, Ft = {
+}, Ht = {
   steps: {
     title: "Steps today",
     about: "Every step your phone and watch have counted since midnight.",
@@ -2159,7 +2158,7 @@ var zt = Xe`
     label: "1Y",
     days: 366
   }
-}, It = ["steps", "exercise"], jt = 2, Wt = 10, Me = 12, Bt = 6, Oe = (e) => Math.min(1, Math.max(0, e)), Ke = class extends M {
+}, Lt = ["steps", "exercise"], Ft = 2, It = 10, Me = 12, jt = 6, Oe = (e) => Math.min(1, Math.max(0, e)), Ke = class extends M {
   constructor() {
     super(), this._ticks = 0, this._token = 0, this._seriesTokens = {}, this._summary = null, this._series = {}, this._stepsRange = "30d", this._exerciseRange = "6m", this._hover = null, this._tip = null, this._tipAbove = !1, this._error = null, this._now = Date.now(), this._ready = !1;
   }
@@ -2202,7 +2201,7 @@ var zt = Xe`
     super.disconnectedCallback(), window.clearInterval(this._timer), this._timer = void 0;
   }
   _tick() {
-    this._now = Date.now(), this._ticks += 1, this._ticks % jt === 0 && this._load(this._ticks % Wt === 0);
+    this._now = Date.now(), this._ticks += 1, this._ticks % Ft === 0 && this._load(this._ticks % It === 0);
   }
   shouldUpdate(e) {
     if (e.size > 1 || !e.has("hass")) return !0;
@@ -2244,7 +2243,7 @@ var zt = Xe`
       r === this._token && (this._error = "ActiveRings did not answer. Check that the integration is set up and loaded.");
       return;
     }
-    if (e) for (const i of It) this._loadSeries(i);
+    if (e) for (const i of Lt) this._loadSeries(i);
   }
   _request(e) {
     if (e === "steps") {
@@ -2310,10 +2309,10 @@ var zt = Xe`
     return this._config?.energy_unit === "kJ" ? "kJ" : "kcal";
   }
   get _energyFactor() {
-    return this._energyUnit === "kJ" ? wt : 1;
+    return this._energyUnit === "kJ" ? bt : 1;
   }
   _count(e) {
-    return kt(e, this._language);
+    return $t(e, this._language);
   }
   _minutes(e) {
     const t = Math.round(Math.abs(e));
@@ -2322,7 +2321,7 @@ var zt = Xe`
   render() {
     const e = this._config;
     if (!e) return h;
-    const t = Dt(e.preset, e.colors, e.theme_background), s = e.entity ? this.hass?.states[e.entity] : void 0, r = this._summary;
+    const t = Ot(e.preset, e.colors, e.theme_background), s = e.entity ? this.hass?.states[e.entity] : void 0, r = this._summary;
     let i = "";
     e.entity ? this.hass && !s ? i = `Entity not found: ${e.entity}` : this._error ? i = this._error : r && !Object.keys(r.metrics).length && (i = "No activity data yet. The figures appear after the next sync.") : i = "Choose an ActiveRings entity in the card settings.";
     const n = e.show_steps ? this._renderSteps() : h, o = e.show_exercise ? this._renderExercise() : h, a = e.show_workouts ? this._renderWorkouts() : h, d = [
@@ -2336,7 +2335,7 @@ var zt = Xe`
       g === 2 && a !== h ? "three" : ""
     ].join(" ");
     return u`
-      <ha-card class=${e.tiles ?? Be(e.preset) ? "tiles" : ""} style=${$t(t)}>
+      <ha-card class=${e.tiles ?? Be(e.preset) ? "tiles" : ""} style=${xt(t)}>
         <div class="header">
           <span class="title">${e.name ?? "Activity"}</span>
           ${this._renderSynced()}
@@ -2350,7 +2349,7 @@ var zt = Xe`
     `;
   }
   _renderSynced() {
-    const e = this._summary?.synced, t = Et(e, this._now), s = St(e, this._now);
+    const e = this._summary?.synced, t = At(e, this._now), s = kt(e, this._now);
     if (t === null || s === null) return h;
     const r = t <= 120 ? "fresh" : t <= 360 ? "recent" : "stale", i = `Health data last arrived ${be(Date.parse(e), this._language, this._timeZone)}`;
     return u`<span class="age ${r}" title=${i}>${s === "now" ? "Synced just now" : `Synced ${s} ago`}</span>`;
@@ -2406,7 +2405,7 @@ var zt = Xe`
         scoring: `Full at your goal for the focus activity.${s ? " The World Health Organization advises muscle strengthening on 2 or more days a week." : ""}`
       };
     }
-    return Ft[e.id];
+    return Ht[e.id];
   }
   _renderInfo(e, t) {
     const s = this._info(e, t), r = p(t, "percent"), i = p(t, "days_known"), n = this._summary?.workouts_since, o = e.id === "focus" && i !== null && i < 7 && n ? ` ActiveRings has kept your workouts since ${H(Date.parse(`${n}T12:00:00`), this._language)}, so this counts ${i} ${i === 1 ? "day" : "days"} so far.` : "";
@@ -2499,7 +2498,7 @@ var zt = Xe`
   }
   get _sets() {
     const e = this._summary?.focus ?? "strength", t = Object.prototype.hasOwnProperty.call(Te, e) ? Te[e] : we(e);
-    return Lt.map((s) => s.key === "week" ? {
+    return zt.map((s) => s.key === "week" ? {
       ...s,
       rings: [...s.rings, {
         id: "focus",
@@ -2654,7 +2653,7 @@ var zt = Xe`
         running: l.end > this._now
       });
     });
-    const g = Math.ceil(a.length / Bt);
+    const g = Math.ceil(a.length / jt);
     return g > 1 && a.forEach((l, c) => {
       (a.length - 1 - c) % g && (o[l].tick = "");
     }), o;
@@ -2771,7 +2770,7 @@ var zt = Xe`
     if (r !== null && r >= 0.05) {
       t.push(`${$(r * (s ? Z : 1), 1)} ${s ? "mi" : "km"}`);
       const o = m(e.pace_min_per_km);
-      o !== null && o > 0 && t.push(`${At(s ? o / Z : o)} /${s ? "mi" : "km"}`);
+      o !== null && o > 0 && t.push(`${wt(s ? o / Z : o)} /${s ? "mi" : "km"}`);
     }
     const i = m(e.active_calories) ?? m(e.total_calories);
     i !== null && i > 0 && t.push(`${this._count(i * this._energyFactor)} ${this._energyUnit}`);
@@ -2811,7 +2810,7 @@ var zt = Xe`
   }
 };
 ae = Ke;
-ae.styles = zt;
+ae.styles = Pt;
 ae.properties = {
   hass: { attribute: !1 },
   _config: { state: !0 },
@@ -2834,8 +2833,8 @@ window.customCards.some((e) => e.type === I) || window.customCards.push({
   description: "Two sets of rings filled against your goals (today, and the last 7 days), steps and exercise charts and your recent workouts.",
   preview: !0
 });
-console.info(`%c ACTIVE-RINGS-CARD %c ${Ht} `, "background:#d61fb6;color:#fff", "");
+console.info(`%c ACTIVE-RINGS-CARD %c ${Ut} `, "background:#d61fb6;color:#fff", "");
 export {
   Ke as ActiveRingsCard,
-  Ht as CARD_VERSION
+  Ut as CARD_VERSION
 };
